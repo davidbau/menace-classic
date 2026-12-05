@@ -1,11 +1,11 @@
-% LaTeX template for "The Traveler's Companion to the Mazes of Menace"
+% LaTeX template for "A Traveler's Companion to the Mazes of Menace"
 % 5" × 8" handbook format, used with pandoc and latex-filter.lua
 \documentclass[openany,10pt]{book}
 
-% --- Page geometry: 5×8 inch with binding margins ---
+% --- Page geometry: A5 (148 × 210 mm = 5.83 × 8.27 in) with binding margins ---
 \usepackage[
-  paperwidth=5in,
-  paperheight=8in,
+  paperwidth=148mm,
+  paperheight=210mm,
   inner=0.6in,
   outer=0.5in,
   top=0.65in,
@@ -14,6 +14,19 @@
   headsep=0.15in,
   footskip=0.3in
 ]{geometry}
+
+% --- Symbol fonts and unicode glyph fallbacks ---
+% EB Garamond has no ★ (U+2605) or ⅕ (U+2155); remap them to LaTeX
+% equivalents so xelatex doesn't print .notdef boxes.
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{newunicodechar}
+\newunicodechar{★}{\ensuremath{\bigstar}}
+\newunicodechar{⅕}{\ensuremath{\tfrac{1}{5}}}
+% APL QUAD (U+2395) — used as an empty-cursor box for the ghost glyph in the
+% Special Symbols table. Source Code Pro doesn't ship it; render it manually
+% as a thin framed box at line height.
+\newunicodechar{⎕}{{\setlength{\fboxsep}{0pt}\framebox[0.55em]{\rule{0pt}{1ex}}}}
 
 % --- Fonts via fontspec (XeLaTeX) ---
 \usepackage{fontspec}
@@ -90,13 +103,23 @@
 \usepackage{titlesec}
 \usepackage{needspace}
 
-% Chapter formatting
+% Chapter formatting. We override \@makechapterhead to drop book.cls's
+% default 50pt + 40pt vertical padding (which pushed chapter content
+% well below the page header), letting more material (e.g. the long
+% wand table + first subsection) land on the chapter's first page.
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{0pt}%
+  {\parindent \z@ \raggedright \normalfont
+   \LARGE\bfseries #1\par\nobreak
+   \vskip 10pt}}
+\makeatother
 \titleformat{\chapter}[display]
   {\normalfont\LARGE\bfseries}
   {}
   {0pt}
   {\LARGE}
-\titlespacing*{\chapter}{0pt}{0.3in}{0.2in}
+\titlespacing*{\chapter}{0pt}{0pt}{0.15in}
 
 % Section formatting — needspace ensures heading stays with following content
 \titleformat{\section}
@@ -106,9 +129,12 @@
   {}
 \titlespacing*{\section}{0pt}{1.5em}{0.5em}
 
-% Subsection formatting
+% Subsection formatting. needspace bumped to 7 lines so a #### heading
+% never strands at the bottom of a page above a table that has been
+% pushed onto the next page (the Dart, Boots, and Liches headings
+% were the recurring offenders).
 \titleformat{\subsection}
-  {\needspace{4\baselineskip}\normalfont\large\bfseries}
+  {\needspace{7\baselineskip}\normalfont\large\bfseries}
   {}
   {0pt}
   {}
@@ -135,7 +161,12 @@
   colorlinks=true,
   linkcolor=black,
   urlcolor=black,
-  pdfborder={0 0 0}
+  pdfborder={0 0 0},
+  % Tell PDF viewers (Adobe Reader, Preview, etc.) that in two-page
+  % spread mode the first page should sit on the right, leaving the
+  % left blank. This makes facing-page view match the printed book,
+  % where odd-numbered pages are rectos.
+  pdfpagelayout=TwoPageRight
 }
 
 % --- Tables ---
@@ -143,11 +174,35 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{calc}
+\usepackage{multicol}  % two-column index appendix
 \renewcommand{\arraystretch}{1.15}
 % Pandoc uses \def\LTcaptype{none} for uncaptioned tables
 \newcounter{none}
 % Reduce table font size to fit 5-inch pages
 \AtBeginEnvironment{longtable}{\footnotesize}
+
+% Suppress phantom longtable headers. longtable's pagination
+% sometimes emits a fresh \endhead at the top of the page after the
+% table actually ended, leaving a ghost column header floating
+% before the next section. Loading ltablex with \keepXColumns
+% patches the longtable environment, the \null acts as a marker
+% that the table is genuinely complete, and the trailing
+% \vspace*{-\baselineskip} pulls back the visible empty row that
+% the \null would otherwise leave.
+%
+% Separately, \LTpre and \LTpost (the glue before/after each
+% longtable) default to \bigskipamount = 12pt, which combined with
+% the surrounding paragraph skip leaves a chunk of empty space
+% above and below every table. Tighten them so tables sit closer
+% to the surrounding prose.
+\usepackage{ltablex}
+\keepXColumns
+\setlength\LTpre{\smallskipamount}
+\setlength\LTpost{\smallskipamount}
+% The ghost-header marker goes AFTER \end{longtable} (via
+% \AfterEndEnvironment) so it doesn't get treated as a phantom
+% trailing row inside the table itself.
+\AfterEndEnvironment{longtable}{\null\vspace*{-\baselineskip}}
 
 % --- Code blocks ---
 \usepackage{fancyvrb}
@@ -174,6 +229,7 @@ $endif$
 % Override Highlighting for our formatting
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{
   fontsize=\footnotesize,
+  baselinestretch=0.85,
   frame=single,
   framesep=0.3em,
   rulecolor=\color{codeframe},
@@ -182,9 +238,12 @@ $endif$
   breaksymbol={}
 }
 
-% Plain verbatim: also footnotesize with frame
+% Plain verbatim: also footnotesize with frame.
+% Tight baselinestretch so line-drawing chars (|, -) touch
+% vertically in ASCII figures.
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{
   fontsize=\footnotesize,
+  baselinestretch=0.85,
   breaklines=true,
   breakanywhere=true,
   frame=single,
@@ -205,6 +264,21 @@ $endif$
 % --- Graphics ---
 \usepackage{graphicx}
 \usepackage{grffile}
+
+% Pandoc 3.5+ wraps every \includegraphics in \pandocbounded, which
+% scales the image down to fit within \linewidth x \textheight. We
+% accept that behaviour but define it as a passthrough so older
+% pandocs (or our own definition) keep working.
+\providecommand{\pandocbounded}[1]{%
+  \begingroup
+    \setbox0=\hbox{#1}%
+    \ifdim\wd0>\linewidth
+      \resizebox{\linewidth}{!}{\box0}%
+    \else
+      \box0%
+    \fi
+  \endgroup
+}
 
 % --- Widows and orphans ---
 \widowpenalty=10000
@@ -239,12 +313,151 @@ $endif$
 % ============================================================
 \begin{document}
 
+% --- Quick Command Reference (inside-cover cheat sheet) ---
+\thispagestyle{empty}
+{\centering{\large\bfseries Quick Command Reference}\par\vspace{0.2em}
+{\itshape The keys you reach for most. There are many more; press \texttt{?} in game for the full list.}\par}
+\vspace{1.2em}
+\footnotesize
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Getting around}\par\vspace{0.2em}
+\begin{tabular}{@{}ll@{}}
+\texttt{h j k l} & move west, south, north, east\\
+\texttt{y u b n} & move diagonally\\
+\texttt{H J K L\ldots} & run until something happens\\
+\texttt{\_} & travel to a chosen spot\\
+\texttt{<}\ \ \texttt{>} & go up / down stairs\\
+\texttt{o}\ \ \texttt{c} & open / close a door\\
+\texttt{\^{}D} & kick down a door (or anything)\\
+\texttt{s} & search for hidden doors and traps\\
+\texttt{.} & wait/rest a turn\\
+\texttt{:} & look at what's here\\
+\texttt{;} & look at a distant square\\
+\texttt{F}+dir & force an attack into that square\\
+\texttt{m}+dir & move without fighting or pickup\\
+\texttt{\^{}O} & dungeon overview\\
+\end{tabular}
+
+\vspace{0.9em}
+\textbf{Using items}\par\vspace{0.2em}
+\begin{tabular}{@{}ll@{}}
+\texttt{,} & pick up\\
+\texttt{d}\ \ \texttt{D} & drop one / several\\
+\texttt{i} & list your inventory\\
+\texttt{e} & eat\\
+\texttt{q} & quaff (drink) a potion\\
+\texttt{r} & read a scroll or spellbook\\
+\texttt{z} & zap a wand\\
+\texttt{Z} & cast a spell\\
+\texttt{a} & apply a tool (horn, lamp, pick-axe)\\
+\texttt{C} & name an item or monster\\
+\texttt{\textbackslash} & list what you've discovered\\
+\texttt{@} & toggle autopickup\\
+\texttt{p} & pay your shop bill\\
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Weapons and armor}\par\vspace{0.2em}
+\begin{tabular}{@{}ll@{}}
+\texttt{w} & wield a weapon\\
+\texttt{x} & swap main and off-hand\\
+\texttt{X} & two-weapon combat on/off\\
+\texttt{t}\ \ \texttt{f} & throw / fire from quiver\\
+\texttt{Q} & set the quiver\\
+\texttt{W}\ \ \texttt{T} & wear / take off armor\\
+\texttt{P}\ \ \texttt{R} & put on / remove ring or amulet\\
+\texttt{E} & engrave (write Elbereth)\\
+\texttt{a} & reach-attack with a polearm or lance\\
+\end{tabular}
+
+\vspace{0.9em}
+\textbf{Extended and special}\par\vspace{0.2em}
+\begin{tabular}{@{}ll@{}}
+\texttt{\#pray} & pray to your god\\
+\texttt{\#dip} & dip an item (fountains, holy water)\\
+\texttt{\#offer} & sacrifice on an altar\\
+\texttt{\#loot} & loot a container\\
+\texttt{\#tip} & tip a container out onto the floor\\
+\texttt{\#force} & force a lock\\
+\texttt{\#untrap} & disarm a trap (or trapped chest)\\
+\texttt{\#rub} & rub a magic lamp or a touchstone\\
+\texttt{\#enhance} & improve weapon and spell skills\\
+\texttt{\#invoke} & use an artifact's power\\
+\texttt{\#monster} & use a monster power when polymorphed\\
+\texttt{\#turn} & turn undead (Priest/Knight or spell)\\
+\texttt{\#chat} & talk (shop price quotes)\\
+\texttt{\#ride} & mount or dismount a steed\\
+\texttt{\#annotate} & note something about this level\\
+\texttt{v} & event journal (chronicle)\\
+\texttt{\^{}X} & your attributes and intrinsics\\
+\texttt{S} & save and quit (resume later)\\
+\end{tabular}
+\end{minipage}
+\par\vspace{1.4em}
+{\centering
+Commands written with \texttt{\#} are typed out in full.\\
+A number repeats a command: \texttt{22s} searches 22 times, stopping early if anything happens.\\
+\texttt{Esc} cancels; \texttt{Ctrl+A} repeats your last command.\par}
+\normalsize
+\clearpage
+% --- Dungeon Emergency Checklist (verso, faces the command reference) ---
+\thispagestyle{empty}
+{\centering{\large\bfseries Dungeon Emergency Checklist}\par\vspace{0.3em}
+{\itshape The Mazes of Menace are a dangerous place.\\
+Consult this handy checklist when you find yourself in peril.}\par}
+\vspace{1.5em}
+\footnotesize
+\begin{center}
+\begin{minipage}{0.82\textwidth}
+\begin{itemize}[label=\(\square\),leftmargin=1.6em,itemsep=0.35em,topsep=0pt]
+\item \textbf{Do you have a healing potion?} Drink one. A potion of extra healing, full healing, or even gain level will lift your HP in a pinch. (p.~\pageref*{potion-healing})
+\item \textbf{Do you have a wand of death?} Zap (\texttt{z}) it at your enemy to vanquish them instantly. Alternately, a wand of sleep or a thrown potion of paralysis or sleeping can freeze a foe long enough for you to flee. (p.~\pageref*{wand-death})
+\item \textbf{Have you written Elbereth on the ground?} Engrave it in the dust (\texttt{E}, then type \texttt{Elbereth}) and stand on it; most monsters won't dare attack. (p.~\pageref*{elbereth})
+\item \textbf{Can you teleport?} Read a scroll of teleportation, or zap a wand of teleportation at yourself, and vanish from the fight. (p.~\pageref*{wand-teleportation})
+\item \textbf{Can you dig down?} Zap a wand of digging straight down and drop through the floor that instant. (A pick-axe digs down too, but it takes many turns, so it won't save you mid-fight.) (p.~\pageref*{wand-digging})
+\item \textbf{Are the stairs close?} Flee to them (\texttt{<} or \texttt{>}) and leave the level behind. Most monsters won't follow you up the stairs, though a few will. (p.~\pageref*{when-the-fight-goes-badly})
+\item \textbf{Is a crowd closing in?} A ring of conflict turns the mob against itself; a scroll of scare monster sends them fleeing. (p.~\pageref*{scroll-scare-monster})
+\item \textbf{Are you blinded, confused, or stunned?} Apply (\texttt{a}) a unicorn horn to clear it. (p.~\pageref*{neutralizing-ailments})
+\item \textbf{Are you turning to stone?} Eat a lizard corpse or any acidic corpse (an acid blob will do) before the timer runs out. (p.~\pageref*{petrification-stoning})
+\end{itemize}
+
+\vspace{0.9em}
+\textbf{Who else to turn to}
+\begin{itemize}[label=\(\square\),leftmargin=1.6em,itemsep=0.3em,topsep=0.2em]
+\item \textbf{Your faithful pet} is the bodyguard you walked in with. Keep it fed and close. (p.~\pageref*{making-friends})
+\item \textbf{A temple priest} will uncurse your gear and sell protection for a donation. (p.~\pageref*{donating-to-priests})
+\item \textbf{The Oracle} answers your questions, for a price, if you can reach her. (p.~\pageref*{the-oracle})
+\end{itemize}
+
+\vspace{0.9em}
+\textbf{Whatever you do, do NOT}
+\begin{itemize}[label=\(\times\),leftmargin=1.6em,itemsep=0.3em,topsep=0.2em]
+\item melee a floating eye. Its gaze freezes you helpless while everything else closes in. (p.~\pageref*{eyes-and-spheres-e})
+\item touch or wield a cockatrice corpse barehanded. That is instant stone. (p.~\pageref*{cockatrices-c})
+\item pray again right after praying. Your god is not a vending machine. (p.~\pageref*{prayer})
+\item swing from on top of your own Elbereth. It defiles the ward. (p.~\pageref*{defiling-the-name-of-elbereth-important})
+\item eat a fresh corpse to ``heal.'' Corpses feed you, they don't heal you, and the wrong one can poison you. (p.~\pageref*{dangerous-foods})
+\end{itemize}
+
+\vspace{1em}
+{\centering\textbf{If all else fails, \texttt{\#pray}.}\ \ Your god may pull you back from death itself, but only about once every thousand turns. Save it for the true emergency. (p.~\pageref*{prayer})\par}
+\end{minipage}
+\end{center}
+\vspace{1.6em}
+{\centering\itshape Tear out this page and store it in your Bag of Holding.\par}
+\normalsize
+\clearpage
+
 % --- Title page ---
 \begin{titlepage}
 \thispagestyle{empty}
 \vspace*{2in}
 \begin{center}
-{\huge\bfseries The Traveler's Companion to the\\[0.3em]Mazes of Menace}
+{\huge\bfseries NetHack Spoilers\par}
+\vspace{0.8em}
+{\Large\itshape A Traveler's Companion to the\\[0.2em]Mazes of Menace}
 \end{center}
 \end{titlepage}
 
@@ -252,7 +465,7 @@ $endif$
 \thispagestyle{empty}
 \vspace*{\fill}
 \begin{center}
-{\itshape Do not read this guide aloud. The dungeon is listening.}
+{\itshape You feel like someone is helping you.}
 \end{center}
 \vspace*{\fill}
 \clearpage

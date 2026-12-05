@@ -1,5 +1,5 @@
 /* ============================================================
-   The Traveler's Companion to the Mazes of Menace
+   A Traveler's Companion to the Mazes of Menace
    Stylesheet for screen (responsive) and print (5″ handbook)
    ============================================================ */
 
@@ -103,6 +103,22 @@ h5 {
   white-space: nowrap;
 }
 
+.download-box {
+  border: 1px solid var(--color-rule, #d0d0d0);
+  border-radius: 6px;
+  padding: 0.7em 1em;
+  margin: 1.5em 0;
+  background: #fafaf6;
+  font-size: 0.95em;
+  line-height: 1.45;
+}
+
+@media print {
+  .download-box {
+    display: none;
+  }
+}
+
 /* --- Paragraphs --------------------------------------------- */
 
 p {
@@ -170,9 +186,9 @@ hr::after {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, calc(-50% - 2px));
   color: var(--color-rule);
-  font-size: 0.8em;
+  font-size: 1.2em;
   line-height: 1;
   background: var(--color-bg);
   padding: 0 0.3em;
@@ -239,6 +255,60 @@ td {
 /* Zebra striping */
 tbody tr:nth-child(even) {
   background: var(--color-table-stripe);
+}
+
+/* Dense reference tables in the appendices (Weapons, Armor, Bestiary).
+   Many narrow numeric columns + one long Notes column read better at
+   a smaller type size with tighter padding, so the rows don't break
+   on every adjective. The wrapping div is emitted by the build_*.py
+   parsers; the rule cascades through inherited padding too. */
+.dense-table table {
+  font-size: 0.68em;
+  line-height: 1.3;
+}
+.dense-table th,
+.dense-table td {
+  padding: 0.25em 0.45em;
+}
+.dense-table th {
+  white-space: normal;
+}
+
+/* Useful Corpse Effects tables (Corpse | Effect): widen the Corpse
+   column so entries like "Black pudding (glob)" and "Gelatinous cube †"
+   stay on one line. Same proportion as the LaTeX colspec override. */
+/* Intrinsic and Extrinsic Tables (4 cols: Property | What it does |
+   Intrinsic sources | Extrinsic sources). Narrow the Property column
+   by ~33% so the three description columns have more room. */
+#intrinsic-and-extrinsic-tables table th:first-child,
+#intrinsic-and-extrinsic-tables table td:first-child { width: 12%; }
+#intrinsic-and-extrinsic-tables table th:nth-child(2),
+#intrinsic-and-extrinsic-tables table td:nth-child(2) { width: 28%; }
+#intrinsic-and-extrinsic-tables table th:nth-child(3),
+#intrinsic-and-extrinsic-tables table td:nth-child(3) { width: 28%; }
+#intrinsic-and-extrinsic-tables table th:nth-child(4),
+#intrinsic-and-extrinsic-tables table td:nth-child(4) { width: 32%; }
+
+/* The Wand Table (5 cols): halve the Wand column and give the
+   Engrave-test result column the slack. */
+#the-wand-table table th:nth-child(1),
+#the-wand-table table td:nth-child(1) { width: 10%; }
+#the-wand-table table th:nth-child(2),
+#the-wand-table table td:nth-child(2) { width: 20%; }
+#the-wand-table table th:nth-child(3),
+#the-wand-table table td:nth-child(3) { width: 12%; }
+#the-wand-table table th:nth-child(4),
+#the-wand-table table td:nth-child(4) { width: 15%; }
+#the-wand-table table th:nth-child(5),
+#the-wand-table table td:nth-child(5) { width: 43%; }
+
+#useful-corpse-effects table th:first-child,
+#useful-corpse-effects table td:first-child {
+  width: 40%;
+}
+#useful-corpse-effects table th:nth-child(2),
+#useful-corpse-effects table td:nth-child(2) {
+  width: 60%;
 }
 
 /* --- Lists -------------------------------------------------- */
@@ -347,6 +417,8 @@ section#table-of-contents a {
 
 section#table-of-contents a:hover {
   color: var(--color-link);
+  background: var(--color-code-bg);
+  border-radius: 2px;
 }
 
 /* --- Colophon (final lines) --------------------------------- */
@@ -354,6 +426,80 @@ section#table-of-contents a:hover {
 section.level1 > p:last-of-type,
 section.level1 > p:nth-last-of-type(2) {
   text-align: center;
+}
+
+/* --- Page-fold corner badge -------------------------------- */
+/*
+   A triangle in the upper-left of the page that looks like the
+   corner of physical parchment folded down toward the reader.
+   Sits in normal flow at the top of <main>, so it scrolls off
+   as the reader scrolls down. Anchored just outside the body's
+   left padding, brushing up against the table-of-contents
+   sidebar on wide screens.
+*/
+body { position: relative; }
+
+.page-fold {
+  position: absolute;
+  top: -0.2em;
+  /* Anchor to the viewport's left edge — touching the TOC sidebar
+     when it's visible (≥1200px), or the browser edge otherwise.
+     Body is `margin: 0 auto`, so to reach the viewport's left edge
+     from inside body we walk back by half its margin: -50vw + 50%
+     (where 50% is half of body's own width). */
+  left: calc(50% - 50vw);
+  width: 6em;
+  height: 6em;
+  display: block;
+  text-decoration: none;
+  /* The triangle of the fold (upper-left corner: top-left vertex,
+     top-right, bottom-left). The diagonal hypotenuse is the
+     fold-line. */
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  /* Burgundy underside of the fold, matching the accent color
+     used for highlights throughout the document. */
+  background: var(--color-accent);
+  box-shadow:
+    /* fold's drop shadow onto the page below it */
+    0.15em 0.15em 0.6em rgba(40, 25, 8, 0.35);
+  transition: transform 0.2s ease, filter 0.2s ease;
+  z-index: 5;
+}
+
+.page-fold-text {
+  position: absolute;
+  /* Center the text on the perpendicular bisector of the
+     diagonal — i.e., the midpoint between the upper-left corner
+     and the diagonal fold line. Then rotate -45deg so the text
+     reads along the fold. The trailing translate pushes the
+     text away from the diagonal toward the corner so it doesn't
+     ride the fold edge. */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg) translate(0, -1.7em);
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 0.72em;
+  line-height: 1.6;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.page-fold:hover {
+  transform: scale(1.04) translate(-0.05em, -0.05em);
+  filter: brightness(1.05);
+}
+
+@media screen and (min-width: 1200px) {
+  /* When the TOC sidebar is visible (240px wide, fixed at the
+     left edge), shift the fold rightward by that amount so its
+     left edge brushes the TOC's right edge instead of hiding
+     behind it. */
+  .page-fold {
+    left: calc(50% - 50vw + 240px);
+  }
 }
 
 /* --- Responsive --------------------------------------------- */
@@ -607,9 +753,15 @@ section.level1 > p:nth-last-of-type(2) {
     border-bottom: 1px solid var(--color-rule);
   }
 
+  .search-wrapper {
+    position: relative;
+    margin-bottom: 0.6em;
+  }
+
   #search-input {
     width: 100%;
     padding: 0.45em 0.6em;
+    padding-right: 1.8em;
     font-family: var(--font-body);
     font-size: 13px;
     border: 1px solid var(--color-rule);
@@ -617,7 +769,6 @@ section.level1 > p:nth-last-of-type(2) {
     background: white;
     color: var(--color-text);
     outline: none;
-    margin-bottom: 0.6em;
   }
 
   #search-input:focus {
@@ -628,6 +779,30 @@ section.level1 > p:nth-last-of-type(2) {
   #search-input::placeholder {
     color: #aaa;
     font-style: italic;
+  }
+
+  #search-clear {
+    position: absolute;
+    right: 0.35em;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+    color: #888;
+    cursor: pointer;
+    padding: 0.15em 0.35em;
+    border-radius: 3px;
+  }
+
+  #search-clear:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--color-text);
+  }
+
+  #search-clear[hidden] {
+    display: none;
   }
 
   /* Search results */
@@ -718,12 +893,34 @@ section.level1 > p:nth-last-of-type(2) {
    PRINT / PDF STYLES — 5″ × 8″ handbook
    ============================================================ */
 
+/* Print-only blocks: hidden on screen, shown in print. */
+.print-only {
+  display: none;
+}
+
 @media print {
+
+  /* Hide the "New! Updated for 5.0" page-fold badge in print. */
+  .page-fold {
+    display: none !important;
+  }
+
+  /* Show print-only conversion tables and notes. */
+  .print-only {
+    display: block;
+  }
+
+  /* Hide the interactive Cha/Sell/Tourist/Angry toolbars; the
+     print-only conversion table above the price tables stands
+     in for them. */
+  .price-id-toolbar {
+    display: none !important;
+  }
 
   /* --- Page setup ------------------------------------------- */
 
   @page {
-    size: 5in 8in;
+    size: 148mm 210mm; /* A5 */
     margin: 0.55in 0.5in 0.65in 0.6in; /* top right bottom left(inner) */
 
     @bottom-center {
@@ -994,5 +1191,145 @@ section.level1 > p:nth-last-of-type(2) {
   section.level1 > p:nth-last-of-type(2) {
     text-align: center;
     font-size: 10pt;
+  }
+}
+
+/* --- Price-ID widget (interactive shop-price calculator) ---- */
+.price-id-widget {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3em;
+  margin: 0.8em 0;
+  font-family: var(--font-body);
+  font-size: 0.95em;
+}
+.price-id-label {
+  color: var(--color-rule);
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.2em;
+}
+.price-id-sep {
+  color: var(--color-rule);
+  margin: 0 0.4em;
+}
+.price-id-widget button {
+  background: var(--color-bg);
+  border: 1px solid var(--color-rule);
+  color: var(--color-text);
+  padding: 0.15em 0.55em;
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  border-radius: 3px;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.price-id-widget button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.price-id-widget button.active {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-link);
+}
+td.pi-col, th.pi-col { white-space: nowrap; text-align: center; }
+td.pi-price { color: var(--color-accent); font-weight: 500; }
+.pi-alt { color: var(--color-rule); font-size: 0.85em; font-weight: normal; }
+.pi-sep { color: var(--color-rule); }
+
+/* Print: keep the widget out of the PDF (it's interactive) */
+@media print {
+  .price-id-widget { display: none; }
+}
+
+/* Sokoban flip toolbar: two toggle buttons inserted under each level
+ * heading. State is shared across all levels — clicking any "Flip
+ * horizontal" button mirrors every map at once. */
+.sokoban-flipbar {
+  display: flex;
+  gap: 0.5em;
+  margin: 0.4em 0 0.6em;
+  align-items: center;
+}
+.sokoban-flipbar button {
+  background: var(--color-bg);
+  border: 1px solid var(--color-rule);
+  color: var(--color-text);
+  padding: 0.15em 0.6em;
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  border-radius: 3px;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.sokoban-flipbar button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.sokoban-flipbar button.active {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-color: var(--color-link);
+}
+@media print {
+  .sokoban-flipbar { display: none; }
+}
+
+/* Sokoban level layout (HTML only — the print build has its own
+ * pagination via xelatex). Float each map left so the numbered
+ * solution list flows alongside it. Headings, paragraphs, and the
+ * flip toolbar clear the float so they don't wrap around the map. */
+@media screen {
+  #sokoban-solutions .sokoban-level pre {
+    display: inline-block;
+    float: left;
+    margin-right: 32px;
+    margin-top: 8px;
+    clear: both;
+  }
+  #sokoban-solutions h4,
+  #sokoban-solutions p,
+  #sokoban-solutions blockquote,
+  #sokoban-solutions .sokoban-flipbar {
+    clear: both;
+  }
+  /* Make the solution list a block formatting context so it sits as a
+   * column to the right of the floated map instead of letting orphaned
+   * words at the tail end wrap back under the map. */
+  #sokoban-solutions .sokoban-level ol {
+    display: flow-root;
+    padding-left: 5px;
+  }
+  /* Level 3A has a small map with a long solution list — keep default
+   * flow so items past the map's bottom can reclaim the full width
+   * instead of being stuck in a narrow right-of-map column. */
+  #sokoban-solutions #level-3-version-a ol {
+    display: block;
+  }
+
+  /* Coordinate cross-highlighting (JS-decorated, screen only). Hovering a
+   * map square lights the square plus its row/column numbers; hovering a
+   * coordinate in the solution prose lights the matching square. */
+  #sokoban-solutions .soko-cell,
+  #sokoban-solutions .soko-coord {
+    cursor: crosshair;
+  }
+  #sokoban-solutions .soko-hl {
+    background: #ffe066;
+    box-shadow: 0 0 0 1px #d4a017;
+    border-radius: 2px;
+  }
+  #sokoban-solutions .soko-axis-hl {
+    background: #ffe066;
+    color: var(--color-accent);
+    font-weight: 700;
+    border-radius: 2px;
+  }
+  #sokoban-solutions .soko-coord-active {
+    background: #ffe066;
+    border-radius: 2px;
   }
 }
