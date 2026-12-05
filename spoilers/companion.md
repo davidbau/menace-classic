@@ -118,8 +118,9 @@ Each step points to the section that explains it.
    Imminent Death](#delayed-deaths)); hunger has its own stages (see
    [How Hunger Works](#how-hunger-works)).
 2. Look for the up stair, a door you can close, or another one-turn
-   escape. If there is no obvious exit, check your inventory for one:
-   a scroll of teleportation to read, or a wand of digging to zap down
+   escape. If there is no obvious exit, check your inventory: a
+   healing potion to quaff (`q`) buys a few more turns, and a scroll
+   of teleportation to read, or a wand of digging to zap down
    (`z`, then `>`) and fall through the hole to the level below. For
    more ways out, see [When the fight goes
    badly](#when-the-fight-goes-badly).
@@ -131,7 +132,10 @@ Each step points to the section that explains it.
    attack from the square (see [Elbereth](#elbereth)).
 4. Prayer (`#pray`) can cure a life-threatening problem when your alignment and
    Luck are sound and enough time has passed. A prayer can heal you if
-   you have 5 or fewer HP (more if your maximum HP is high). In Gehennom your god cannot help
+   you have 5 or fewer HP (more if your maximum HP is high), and when
+   it's available it is often the strongest move on this list: a
+   successful prayer restores your HP to full with the monster still
+   adjacent. In Gehennom your god cannot help
    you at all, and asking may anger them (see [Prayer](#prayer)).
 5. For stoning, eat a lizard or an acidic corpse (an acid blob will
    do), or `#pray`. For sliming, use fire. For illness, use blessed
@@ -349,9 +353,15 @@ stretch of the game you can simply wade in and swing. Trouble comes
 later, once you have
 coasted comfortably to the middle of the game and meet monsters whose
 magic ignores muscle entirely. Start hunting magic resistance early,
-most reliably a suit of gray dragon scale mail. Because poison cannot
-touch you, you can also taste-test risky potions and
-foods that would lay a weaker adventurer low.
+most reliably a suit of gray dragon scale mail. Poison can't touch
+you, so kobold meat, potions of sickness and poisoned darts are mere
+inconveniences. Bad meat is another story: a corpse that has lain
+around too long gives food poisoning regardless of poison
+resistance, and it kills unless you cure it.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Tainted corpses check only Sick_resistance, not Poison_resistance (eat.c:1899-1912); the old text invited Barbarians to "taste-test risky foods".
+-->
 
 **Cave Dweller** *(Lawful or Neutral).* The simplest role in the game,
 and a fine place to learn the dungeon without a lot of moving parts.
@@ -818,11 +828,14 @@ square erases it (more in [Engravings and Elbereth](#engravings)).
   You're surrounded.              They come to you one at a time.
 ```
 
-**Rule 2: Don't eat things you don't understand.** Monster corpses
-can grant powerful intrinsics, or they can poison you, give you food
-poisoning, or worse. Until you know what a corpse does, leave it on
-the ground. (Kobold `k` meat, for example, is poisonous and confers
-nothing.) The exceptions: you can always safely eat food rations,
+**Rule 2: Know what you're eating.** Fresh corpses of the things
+you kill will be most of your food, and most early ones are
+harmless. A few are not: kobolds (`k`) are poisonous, werecreatures
+pass on their lycanthropy, and cannibalizing your own race is very
+unlucky (when unsure, look the monster up in the
+[Bestiary](#bestiary-tables) before eating). After about 30 turns,
+corpses can go bad (see *Rotted corpses*). Some food is always
+good: food rations,
 lembas wafers, cram rations, and fruits. Lichen corpses are safe and
 never rot. Lizard corpses are safe, never rot, and cure
 petrification. Keep one in *open* inventory, not buried in a bag:
@@ -835,7 +848,10 @@ first sustainable mana source a spellcaster will see.
 you and picks up items (a pet is
 reluctant to step onto a cursed item, which makes that a useful test),
 and can even be trained to steal from shops. Keep it fed by dropping
-tripe rations or corpses near it.
+tripe rations or corpses near it. A pet comes with you on the stairs
+only if it is right next to you when you go (and not busy eating);
+otherwise it stays on that level, and after long enough apart it
+may forget it was ever yours.
 
 **Rule 4: Learn to pray.** If you are about to die (hit points
 critically low, Weak with no food, turning to stone) you
@@ -868,16 +884,16 @@ what it offers. Once you know the down stair, do not spend hundreds of
 turns tapping walls. If you are Hungry and the level has no food left,
 go down.
 
-**Rule 6: Build your defenses.** In the first half of the game,
-your goal isn't treasure but the resistances that carry you
-through the late game. The three most important are
-**[magic resistance](#damage-resistances)**, which turns aside death
+**Rule 6: Build your defenses.** On the first few levels, you need
+to defend yourself in ordinary combat; you will want better armor
+(see *Armor improvements*), an escape item or two, and a companion
+pet. Later the threats turn magical, so you will want three
+resistances: **[magic resistance](#damage-resistances)**, which turns aside death
 rays, polymorph traps, and many deadly spells; **reflection**, which
 bounces rays and gazes back at whoever sent them; and
 **[poison resistance](#damage-resistances)**. Poison resistance is
 an *intrinsic* from eating the right corpse: a killer bee, giant
-spider, yellow mold, or a [black pudding](#a-note-on-puddings)
-kicked from a sink. Magic resistance and reflection come from
+spider, or yellow mold, among others. Magic resistance and reflection come from
 gear: dragon scale mail (gray for MR, silver for reflection), a
 cloak of MR or amulet of reflection, a silver shield (reflection),
 or an artifact from your god, [the Quest](#the-quest), or a wish.
@@ -927,16 +943,24 @@ you in the fall.
 **Caught in the open by a pack.** Jackals bite for only 1d2 each,
 but small packs of two to four spawn on the upper levels and surround
 you in open rooms. Killer bees, soldier ants, and gnomes arrive the
-same way. Retreat to a doorway or corridor at the first sign of more
-than two attackers. Once you're there, wait and let them come to you;
-stepping out to meet a pack gives away the turns they spend
-approaching.
+same way. At the first sign of more than two attackers, you can
+back into a corridor, a step past the doorway, since monsters can
+attack diagonally into a doorway itself. Once you're there, let them
+come to you. A staircase is the other way out: only monsters
+right next to you follow you down or up.
+
+**Werecreatures.** A werejackal or wererat looks like a person (`@`)
+or an animal (`d`, `r`). Either form can summon a pack of its
+animals around you, and can also infect you with lycanthropy. When
+fighting a were-summoned swarm, try to kill the summoning
+werecreature first. See [A Note on
+Werecreatures](#a-note-on-werecreatures).
 
 **Pushing too quickly into [the Mines](#the-gnomish-mines).** Unless
 you are a dwarf or gnome, the trouble starts on the very first Mines
 level: gnome mobs, hill orcs, and dwarves whose mattocks can take half
-a young hero's hit points in one swing. If you're below XL 5 or your
-AC is worse than about 4, explore the main dungeon a few more levels
+a young hero's hit points in one swing. Below XL 5 or with AC worse
+than about 5, you might explore the main dungeon a few more levels
 first. A dwarf or gnome finds the same levels full of polite
 neighbors.
 <!-- audit
@@ -1413,7 +1437,7 @@ dip; everyone else gets a meager 1/30. Otherwise, dipping can rust
 your gear, summon hostile water creatures, or occasionally
 uncurse the dipped item.
 
-At XL 5, a Lawful Knight carrying a long sword should dip in every
+At XL 5, a Lawful Knight carrying a long sword can dip in every
 fountain until Excalibur appears. Each dip carries roughly a one-in-three chance of drying
 the fountain up, so a single one rarely lasts long enough to deliver
 on its own. Don't worry about the rust you collect along the way; the
@@ -1422,7 +1446,14 @@ blade turns permanently rustproof. A couple of cautions: leave the
 Minetown fountains alone, since draining a town fountain brings the
 Watch down on you, and if you're not lawful, don't dip at all, because
 the Lady of the Lake will only curse the sword. Other lawful roles can
-try, but at 1-in-30 a dip they should pack patience.
+try, but at 1 in 30 a dip, the fountain's other effects get their turn
+too: a failed dip calls up a water demon nearly as often as a dip
+makes Excalibur, and at Dlvl 5 a water demon grants a wish only about
+one time in seven. The rest of the time it's a level-8 demon fight.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Excalibur check first, 1/30 non-Knight (fountain.c:405); otherwise water_damage, then 50% skip if anything happened, then rnd(30) with case 21 water demon (fountain.c:454-477); demon grants wish if rnd(100) > 80 + level_difficulty (fountain.c dowaterdemon).
+-->
 
 #### Altars `_`
 
@@ -1610,7 +1641,9 @@ characters lose one alignment point for lying. You keep your gold
 but stay sealed in alone with your treasure.
 
 If you do not want to starve, follow the guard and leave the gold,
-unless you can dig or teleport out yourself. (If Croesus is dead
+unless you can dig or teleport out yourself. A vault can hold several
+hundred zorkmids, often enough to buy a temple priest's protection
+(see [Donating to Priests](#donating-to-priests)). (If Croesus is dead
 because you killed him at Fort Ludios, the *Croesus* answer angers
 the guard instead; use the real-name route then.)
 
@@ -1639,10 +1672,13 @@ landmarks roughly in the order that follows.
 
 #### The Route
 
-Explore the upper Dungeons of Doom until you have found an altar or
-another way to test curses. The Mines entrance appears on Dlvl 2–4,
-but note it and keep going unless you are ready: about XL 5, AC 5 or
-better, full HP, a throwing stack, and an escape item is a fair bar.
+A common route: explore the upper Dungeons of Doom, noting the Mines
+entrance on Dlvl 2–4 and passing it by until you feel ready (e.g., XL 5,
+AC 5, a throwing stack, an escape item). An altar along the way is a welcome way to test
+curses, but there's no need to wait for one before wearing what you
+find. Gold you pick up has one standout early use: most Minetowns
+have a temple whose priest sells protection (see [Donating to
+Priests](#donating-to-priests)).
 Near the Oracle, take the upward branch through Sokoban for its bag of
 holding or amulet of reflection. Then visit Minetown, finish the Mines
 when you can handle the packs, return to the main dungeon for the
@@ -2253,9 +2289,14 @@ you'll regret finding them:
 | Squeaky board   | Makes noise, wakes nearby monsters                  |
 | Rust trap       | Splashes water: rusts iron worn armor, soaks cloak/suit/shirt, douses lit lamps |
 
-Annoying but rarely lethal. The silver lining: arrow and dart traps
-produce free ammunition, and you can trigger them on purpose to
-stock up.
+Annoying but rarely lethal. The silver lining: if you can
+`#untrap` an arrow or dart trap, you get a nice stack of arrows or
+darts.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Disarming yields 50 - rnl(50) arrows or darts (trap.c:5686).
+- Old text suggested triggering dart traps on purpose; one dart in six is poisoned (trap.c:1276) with a 1/30 severe roll (attrib.c:362-380).
+-->
 
 #### Movement Traps
 <!-- audit
@@ -3072,13 +3113,13 @@ so the centaur lands three hits for every two of yours and wins
 a melee duel. Slip on speed boots (effective ~20) and the ratio
 flips to 0.9, and now it's your fight. Against an air elemental
 at speed 36, the ratio is 3.0 unboosted and 1.8 even with boots,
-still hopeless on foot. Ranged or skip. A ratio above 1.0 is a
-fight you lose to attrition unless you can drop the monster in
-your opening burst; a ratio below 1.0 is kiteable, so back into
-a corridor and strike between its steps. If you can't drop a
-faster monster, don't run in the open, since it only catches up
-and keeps hitting. Reduce how many can reach you instead: a
-doorway, a closed door, or the stairs.
+still hopeless on foot. Ranged or skip. A ratio above 1.0 means
+it swings more often than you do; unless your hits are much bigger
+or your armor much better, a long exchange is dangerous. A ratio
+below 1.0 is kiteable, so back into a corridor and strike between
+its steps. If you can't drop a faster monster, don't run in the
+open. Reduce how many
+can reach you instead: a corridor, a closed door, or the stairs.
 
 **Under the hood.** Your base speed is **12**, and so is the
 cost of any action. Each creature builds up a private counter;
@@ -3245,9 +3286,17 @@ fight unfair before it starts.
 
 ##### Position before contact
 
-**Use corridors.** Monsters can only approach one at a time in a
-corridor. Do not fight a crowd in an open room when a chokepoint is in
-reach.
+**Use corridors.** In a straight corridor with nothing behind you,
+monsters can only reach you one at a time. Doorways are leakier than
+they look: monsters can't *step* diagonally through a doorway, but
+they can attack diagonally into one, so a hero standing in the
+doorway itself can be hit from three room squares. Step one more
+step into the corridor for a good bottleneck. Watch out for bends
+and junctions that let two or three assailants team up on you.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Monster melee needs only adjacency (monnear, mon.c:2489-2496); the doorway diagonal rule restricts movement, not attacks.
+-->
 
 **Pick the square before contact.** When you see a monster
 crossing an open room, walk toward the corridor or doorway you
@@ -3320,24 +3369,40 @@ whose growl may wake other sleeping monsters within roughly four squares
 for a gnome, farther for larger creatures. A packed room
 becomes a simultaneous brawl on swing two. Pull the pack one
 at a time by *backing away* into a corridor first (so they
-wake strung out in a line), or write [Elbereth](#elbereth) so
-they cluster around the ward instead of swarming. Then step
-off to engage individually; attacking from on top of the
-engraving defiles it.
+wake strung out in a line). [Elbereth](#elbereth) buys time:
+monsters that come next to the ward flee
+and then drift back on their own schedule, so stepping off puts
+you back in the brawl. Use the time to heal or
+to reach that corridor. Don't attack while standing on the ward:
+it erases the engraving and costs you alignment with your god (*"You
+feel like a hypocrite."*).
+<!-- audit
+2026-12-05 strategy review: setmangry() on Elbereth vs a monster that respects it (or a peaceful): adjalign(-5), or -rnd(5) when alignment <= 5, and del_engr_at (mon.c:4284-4301). No god anger, no Luck change.
+-->
 
 ##### When the fight goes badly
 
 **Know when to run.** The Mazes have no medals for bravery,
-only for survival. Retreat heals you, too: a level-1 hero
-out-heals a normal monster (~1 HP per 9 turns vs 1 per 20), and
-by mid-game you regenerate 5× faster than them, so backing off a
-slow non-regenerating threat (mimic, ogre, leocrotta) is
-essentially free HP. The exceptions are trolls, vampires,
-and the Wizard of Yendor: they regenerate every turn, sometimes
-faster than you. Don't try to outwait those. If the fight is
-past saving, use a scroll of teleportation, a wand of
-teleportation, or just run. Dead adventurers do not get second
-chances (unless wearing an amulet of [life saving](#special-and-utility)).
+only for survival. A break in a fight is also a chance to heal,
+since you regenerate faster than most monsters (at XL 1, about
+1 HP every 9 turns against their 1 every 20, and the gap widens as
+you level). If a slow monster such as a zombie has worn you down,
+you can walk away, rest, and come back to finish it. That doesn't
+work against anything as fast as you, which simply follows, or
+against trolls, vampires and the Wizard of Yendor, which regenerate
+every turn.
+
+The hard part is choosing the moment: many characters die in
+a fair fight that ran one exchange too long. Leave while you
+still have the HP to reach the stairs. A scroll or wand of
+teleportation, or a prayer, ends a fight at any distance. Dead adventurers do not get
+second chances (unless wearing an amulet of
+[life saving](#special-and-utility)).
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source and yba:
+- Leocrotta LVL(6, 18, ...), three 2d6 attacks (monsters.h:846-849); it was listed as a slow monster to back away from.
+- yba death census (memory death_class_census_2026_07_26): 86% adjacent attrition, 67% died while already fleeing, 46/57 of those began the fight at >= 50% HP. Owner rule: trade blows, keep one escape reserve sized by threat and stair distance.
+-->
 
 **Use conflict.** A ring of conflict makes monsters fight each
 other. Walk into a room full of enemies, put on the ring, and
@@ -3481,8 +3546,8 @@ at speed 22, nearly twice your starting 12. They get two attacks
 for every one of yours, and a 1d4 bite at double rate chews
 through low HP fast. Ravens and vampire bats are speed 20 with
 two attacks each (and the vampire bat's second bite drains
-Strength). Fight from a doorway so they cannot circle you, or kill
-them at range.
+Strength). Fight from a corridor, a step in from the door, so they
+cannot circle you, or kill them at range.
 Centaurs (speed 18 to 20) and vortices raise the same problem
 later on.
 
@@ -3515,8 +3580,12 @@ summons a water demon roughly 1 quaff in 30. The wish roll happens as
 the demon appears: a grateful one grants it immediately and vanishes;
 otherwise the level-8 demon attacks. Wish odds also drop with
 depth, so casual quaffing pays worse the deeper you go.
-Don't quaff from fountains until you have [magic resistance](#damage-resistances),
-reflection, or a clear path of retreat.
+Don't quaff from fountains until you have enough HP to fight a
+level-8 demon, or a clear escape route. Quaffing is a gamble;
+whether the odds are worth it is up to you.
+<!-- audit
+2026-12-05 strategy review: no fountain quaff outcome checks Antimagic or Reflecting (fountain.c drinkfountain); the old text said to wait for them.
+-->
 
 **Floating eyes** (`e`). Hit one in melee and you're paralyzed for
 3 to 210 turns, about 100 on average; whatever passes by during the nap kills you. Kill at
@@ -3707,9 +3776,14 @@ size. Anything that tries to pick "you" up snaps the spell.
 
 #### A Note on Werecreatures
 
-A bite from a **werejackal, wererat, or werewolf** can infect you
-with **lycanthropy**, and the infection, not the bite, is the
-danger. Only the animal form (`d` or `r`) carries the disease: about
+A **werejackal, wererat, or werewolf** brings two dangers. The first is
+company: in
+either form, every round it attacks you there is a 1-in-10 chance
+it summons a pack of its animals around you. When a swarm arrives,
+try to kill the summoner first: the jackals or rats are weak one at
+a time, but the werecreature can keep calling more.
+
+The second werecreature threat is **lycanthropy**. Only the animal form (`d` or `r`) carries the disease: about
 one bite in four infects you, and you'll know at once from *"You feel
 feverish."* A cloak's magic cancellation often stops it. The animal
 form respects Elbereth; the human `@` form ignores the ward but can't
@@ -3724,9 +3798,18 @@ the cloak intact, then leaves you in a weak beast body. You revert on your
 own, but a mid-fight transform leaves you stripped at the worst
 possible moment.
 
-When the werecreature *summons help*, write Elbereth at once. The
-summoned animals respect it, but the werecreature's human `@` form
-walks through, so keep an exit as well.
+When the werecreature *summons help*, Elbereth holds the summoned
+animals back, but the human `@` form walks through, which suits the
+plan above: stand on the ward and fight the summoner while its pack
+hangs back. The `@` doesn't respect Elbereth, so hitting it isn't
+hypocrisy and doesn't erase the word (though melee scuffs a dust
+engraving as usual). Keep an exit as well.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source and yba:
+- Summon roll !rn2(10) in both forms, each attack round (mhitu.c:987-990); human form turns animal 1/5 (1/3 at night) (mhitu.c:978-980).
+- Hypocrisy only if onscary() or peaceful (mon.c:4284-4301); S_HUMAN ignores Elbereth (monmove.c:259-261).
+- yba: werebeasts ~13% of deaths, almost all from the summon burst (memory werebeast_dominant_death_class_2026_09_01); owner hand play threw daggers before contact (feather_game_human_strategy_2026_09_02).
+-->
 
 **Curing it.** Quaff **holy water**, `#pray`, or eat a **sprig of
 wolfsbane**. If you happen to be in beast form already, `#monster`
@@ -4716,11 +4799,15 @@ AC can vanish in one impatient prayer.
 - Demon form: only neutral gods; undead form: lawful always, neutral 1/10 punishes (pray.c:2131-2137, 2164-2167, 2293-2305).
 -->
 
-**Practical guidance.** Pray only when you're about to die and have
-no other option: starvation, stoning, illness, critically low HP.
-First run the checklist above (alignment non-negative, timeout
-expired, no cross-aligned altar). If any answer is no, find another
-way.
+**Practical guidance.** Prayer only works when you're in real
+trouble: Weak from hunger, turning to stone, ill, HP at 5 or below
+(more if your maximum is high). When you are, and the checklist
+above passes (alignment non-negative, timeout expired, no
+cross-aligned altar), a prayer is the cheapest fix in the game:
+free, instant, and it works with the monster still adjacent. Its
+only cost is the timeout, since a prayer spent on hunger isn't
+there for the soldier ants twenty turns later. If any checklist
+answer is no, find another way.
 
 **Prayer timeout tracking.** The game does not show the number,
 except through the sacrifice messages below. About 450 turns is the
@@ -5749,10 +5836,10 @@ and test only when nothing is hunting you.
 
 **Scrolls.** Reading is risky. Some scrolls (destroy armor, amnesia,
 punishment) are outright harmful. Safest is to price-ID
-first, then read from safe price groups. If you must test blind,
-strip off the armor you value but keep two pieces on: a cheap cloak
-and a hard metal helmet. Destroy armor usually eats the cloak first.
-The helmet matters more: an unblessed scroll of earth drops a boulder
+first, then read from safe price groups. The price also tells you
+whether to undress. Destroy armor is a $100 scroll; enchant armor,
+a little more common, is an $80 one. Whatever you read, keep a hard metal helmet on:
+an unblessed scroll of earth drops a boulder
 on your own head as well as around you, and a low-level character can
 die from it outright. A hard helmet cuts that blow to 2 points. Don't
 read-test at low hit points, never in Sokoban (where earth also costs
@@ -6000,15 +6087,15 @@ The test costs one charge. Gravel identifies digging; ice cubes
 identify cold. Be prepared for lightning blindness.
 
 **Experiment cautiously** with the rest. Wear non-cursed rings one at
-a time. Throw potions at monsters. Read scrolls from safe price groups,
-wearing a hard helmet and a cheap cloak.
+a time. Drink-test potions once their price and a dip test have ruled
+out the nasty ones. Read scrolls according to their price group (see
+above), wearing a hard helmet.
 
-**Save your scrolls of identify** for the items that resist other
-methods, in roughly this order: **spellbooks first** (reading an
-unknown high-level book can paralyze you for many turns among whatever
-is nearby), **amulets** next (all the same price), then
-the resistance/utility rings in the $200 group, then any wands
-that engrave-tested ambiguously.
+**Use scrolls of identify on what other tests can't settle:**
+**amulets** (all the same price), the rings in the $200 group, wands
+that engrave-tested ambiguously, and, for a spellcaster, unknown
+**spellbooks** (a book too hard for you can paralyze you). Identify
+is the most common scroll, so you'll find plenty.
 
 Use the cheapest safe method first: altar, shop, engrave test,
 controlled use-test, then a scroll of identify.
@@ -6336,8 +6423,15 @@ stockpile: it always
 cures blindness and (non-cursed) also cures sickness in addition
 to restoring HP. Every non-cursed healing potion raises your
 maximum HP if the heal would otherwise overflow; blessed versions
-give the biggest boost. Save every non-cursed extra or full healing
-potion you do not need immediately for Gehennom and the ascension run.
+give the biggest boost. Drunk at full HP, extra healing permanently
+raises your maximum HP by 2 (5 if blessed) and full healing by 4
+(8 if blessed). Carried, either one is an emergency heal. You might
+drink the early ones and stockpile once you have spares.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Max HP gain on overflow: healing +1 non-cursed; extra healing +2 uncursed, +5 blessed; full healing 4+4*bcsign: 0/4/8 (potion.c:1118-1147, healup 1428-1440).
+- The old text said to save every one for Gehennom, with no mention of the trade-off.
+-->
 
 []{#potion-gain-ability}
 **Gain ability.** When blessed, raises *all* your stats by 1.
@@ -6583,8 +6677,13 @@ works on worn and wielded items only; blessed version uncurses your
 entire inventory.
 
 []{#scroll-charging} **Charging.** Recharges wands and rechargeable
-tools. Save one for a wand of wishing. The risk, charge counts, and
-ring rules are collected under [Recharging](#recharging).
+tools. You can keep one in reserve for the Castle's wand of
+wishing, or spend it now on a wand you need. Read while confused,
+it restores your spell power instead. The risk, charge counts,
+and ring rules are collected under [Recharging](#recharging).
+<!-- audit
+2026-12-05 strategy review: confused non-cursed charging adds d(4 or 6,4) Pw and raises max if it overflows (read.c:1800-1811).
+-->
 
 []{#scroll-genocide}
 **Genocide.** Uncursed eliminates a single
@@ -6807,9 +6906,9 @@ hits. Reflected by reflection. Blocked by magic resistance. One
 of the strongest late-game attacks—but a bounce can kill you just as
 instantly if you lack reflection or magic resistance.
 
-**Sleep.** A sleep ray can end an early run without dealing a point
-of damage. A bounced ray may leave you helpless for 6d25 turns; aim
-away from walls and do not rely on waking before the monster arrives.
+**Sleep.** Puts every monster along the ray to sleep, which makes
+it a good pack weapon. A bounced ray can put *you* to sleep for
+6d25 turns, so watch for bounces.
 
 []{#wand-digging}
 **Digging.** Essential utility. Dig through walls to create
@@ -7106,10 +7205,12 @@ or pray if a curse prevents removal.
 
 #### Key Amulets
 
+You can wear only one amulet at a time.
+
 **Life saving** revives you to 50 HP plus a Constitution bonus, capped
 at your maximum, then crumbles and costs 1 Constitution. It cannot
-save death by genocide. Once identified, wear it and forget it; the
-danger you failed to anticipate is the one it is for.
+save death by genocide. It protects you from the danger you failed
+to anticipate.
 
 **Reflection** is excellent if you didn't get a shield of reflection
 from Perseus's statue or elsewhere. Wearing it as an amulet frees
@@ -7533,8 +7634,9 @@ The reliable heavy armors are **splint mail** (iron strips riveted to
 a leather backing) and **banded mail** (overlapping horizontal
 iron bands wrapped around a tunic). Both come in at 6 AC, 350 to
 400 zm: only one point of AC behind plate for noticeably less
-weight. For most non-Wizard runs, one of these two is the
-practical body slot until you reach dragon scales.
+weight. Either is a solid body slot until dragon scales come along.
+A dwarvish mithril-coat gives the same AC at less than half the
+weight and never rusts; Mines dwarves sometimes wear one.
 
 At the top is **plate mail**, the late-medieval European
 knight's full harness, articulated steel plates strapped over a
@@ -7576,17 +7678,20 @@ the AC itself.
 **Oilskin cloak** is a waxed-canvas sailor's outer layer; in the
 dungeon it gives 1 AC, MC2, and resistance to monster grab
 attacks. **Robe** is exactly what a spellcaster wears: 2 AC,
-MC2, and most importantly it cancels most of the metal-armor
-spellcasting penalty. A Wizard in chain mail and robe casts
-almost as well as in just leather. Monks start with a +1 robe and
+MC2, and most importantly it helps spellcasting: it halves the
+penalty for metal body armor, and without metal armor it lowers your
+failure rate. Monks start with a +1 robe and
 should keep it. **Alchemy smock** is the
 chemist's apron: 1 AC, MC1, plus poison resistance. It is excellent protection
 before you have the intrinsic.
+<!-- audit
+2026-12-05 strategy review: robe over metallic suit adds spelarmr/2, robe without one subtracts spelarmr (spell.c:2199-2204); the old text said a robe cancels most of the metal penalty.
+-->
 
 **Mummy wrapping** is what it sounds like, with one important
-quirk: it blocks invisibility while worn. Most heroes who pick
-one up should drop it; 0 AC and MC1 from any other cloak come
-without the invisibility lockout.
+quirk: it blocks invisibility while worn, which is handy if you're
+stuck invisible and want to shop (see [The Price Is
+Right](#the-price-is-right)).
 
 Four magical cloaks deserve special attention:
 
@@ -7819,7 +7924,7 @@ For a first run, train the weapon your role can keep using:
 
 | Role | Train first |
 | ---- | ----------- |
-| Archeologist | Whip now; move to saber or pick-axe when damage matters |
+| Archeologist | Pick-axe (1d6, against the whip's 1d2) |
 | Barbarian | Axe or two-handed sword, matching the starting weapon |
 | Cave Dweller | Club |
 | Healer | Knife (the scalpel skill) or quarterstaff |
@@ -8337,7 +8442,11 @@ automatically. To guarantee a read without lenses, you need
 `Int + XL/2` of 18 for a level-1 book, then 20, 22, 24, 26, 28, or 30
 for levels 2 through 7. Lenses reduce each requirement by 2.
 
-Save your holy water for your hardest unread spellbooks.
+A blessed spellbook never fails to read, so holy water turns a risky
+book into a sure one.
+<!-- audit
+2026-12-05 strategy review: failure check runs only if !spellbook->blessed (spell.c:586).
+-->
 
 **Wizards** are the undisputed masters of magic: they read books and
 cast spells more reliably, and can train every school, four of them
@@ -8937,9 +9046,9 @@ travelers realize:
 <!-- src/sit.c special_throne_effect(): cases 1-4 (of 13) = wish,
      throne only vanishes on wish, so guaranteed eventual wish. -->
 - **Vlad's throne:** A special throne that grants a guaranteed
-  wish if you keep sitting. Four of thirteen outcomes are a wish
-  (which destroys the throne); the other nine are painful but
-  the throne survives. Keep sitting until the wish arrives.
+  wish if you keep sitting. About one sit in ten is the wish (which
+  destroys the throne), with a couple of painful effects along the
+  way; see [Vlad's Tower](#vlads-tower).
 <!-- src/allmain.c: u.uhave.amulet && !u.uevent.amulet_wish -->
 - **The Amulet of Yendor:** Grants a wish when you first pick
   it up. A reward for reaching the bottom of the dungeon. You can
@@ -8984,8 +9093,8 @@ better first wish.
 3. **Speed boots** (being fast gives you more actions per turn, excellent
    for both offense and escape).
    Type `blessed greased fixed +2 speed boots`.
-4. **Gauntlets of power** (STR 25 if your role benefits;
-   most roles benefit from punching harder).
+4. **Gauntlets of power** (STR 25; spellcasters usually pass,
+   since metal gloves hurt casting).
    Type `blessed greased fixed +2 gauntlets of power`.
 5. **Amulet of [life saving](#special-and-utility)** (an extra life for
    the Planes).
@@ -9163,9 +9272,12 @@ attack each turn, while **Sunsword** can blind on demand. The remaining
 entries (the bane weapons, Fire Brand, Cleaver) are usually accepted
 as sacrifice gifts rather than spent wishes on.
 
-**[Excalibur]{#excalibur-artifact}** is the go-to weapon for Lawful characters; the drain
-resistance alone is worth carrying it, even after you have a stronger
-weapon. At XL 5 or higher, Knights have 1-in-6 fountain-dip odds;
+**[Excalibur]{#excalibur-artifact}** is the go-to weapon for Lawful characters. Its drain
+resistance, which works only while you wield it, is a reason to keep
+using it after you find a stronger weapon.
+<!-- audit
+2026-12-05 strategy review: Excalibur has DRLI as defense (wielded) and NO_CARY (artilist.h:85-88).
+--> At XL 5 or higher, Knights have 1-in-6 fountain-dip odds;
 every other Lawful role faces 1-in-30.
 
 **[Grayswandir]{#grayswandir}** is wishable and one of the strongest melee
@@ -9204,10 +9316,12 @@ swing strikes the primary target and the two flanking squares: useful
 at a corridor mouth, hazardous beside peaceful creatures.
 
 **[Frost Brand]{#frost-and-fire-brand}** and **Fire Brand** each have an `#invoke` power
-the wishable table doesn't capture: Frost Brand summons a
-snowstorm around you (cold damage to nearby squares), Fire Brand
-summons a firestorm. Either one clears the room around you when
-you're cornered.
+the wishable table doesn't capture: Frost Brand casts cone of cold
+and Fire Brand casts fireball, each at Expert level, so you pick a
+spot and it explodes there.
+<!-- audit
+2026-12-05 strategy review: invoke_storm_spell casts SPE_CONE_OF_COLD / SPE_FIREBALL at P_EXPERT (artifact.c:2039-2051).
+-->
 
 **[Snickersnee]{#snickersnee}** got a major buff in 5.0: once
 per turn you can `a` (apply) it for a reach attack at a target up to
@@ -9676,10 +9790,22 @@ top. His attacks are survivable; the problem is that he keeps coming
 back. He teleports to you, summons monsters, steals the Amulet, and
 curses your gear for the rest of the game.
 
-Kill him cleanly the first time, grab the Book, and move on.
-Subsequent kills don't yield new loot (he respawns), so don't
-engage him voluntarily again. The "Run, don't fight" advice for
-the Ascension Run is mostly about him.
+Killing him the first time starts the endgame clock. From then on,
+every 50 to 250 turns he curses your gear, wakes the level, sends
+nasty monsters, or comes back himself (a third of the time, nothing
+happens). Random monsters appear twice as often, and each prayer
+adds about a thousand turns to the wait before the next one. The
+invocation starts the same clock if he's still alive.
+
+You can leave the Tower for last, with the rest of the kit in hand,
+or take the Book early and accept the company. Later kills yield no
+new loot. The "Run, don't fight" advice for the Ascension Run
+is mostly about him.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- wizdeadorgone sets udemigod, udg_cnt = rn1(250,50) (wizard.c:815-821); then intervene() every rn1(200,50) (allmain.c:363-368): rn2(6) cases 0-1 nervous, 2 rndcurse, 3 aggravate, 4 nasty, 5 resurrect (wizard.c:785-810).
+- Random generation 1/25 instead of 1/50 in Gehennom (allmain.c:160-163); prayer timeout += rnz(1000) when udemigod (pray.c:1356-1361); invocation sets udemigod too (spell.c:293-297).
+-->
 
 #### Moloch's Sanctum
 
@@ -9696,8 +9822,9 @@ death from a safe distance.
 
 The climax of the game is a choreographed sequence: three
 Invocation items, one vibrating square, one final boss, and one
-frantic climb back to the surface. Everything up to the invocation
-can be done at your own pace. Afterward, covetous monsters start
+frantic climb back to the surface. Everything before the Wizard's
+first death (or the invocation, if he's still alive) can be done at
+your own pace. Afterward, covetous monsters start
 hunting you and delays become expensive. Have the whole kit ready
 before you begin. The steps:
 
@@ -9746,10 +9873,9 @@ before you begin. The steps:
   something goes wrong.
 - **Dig, don't navigate.** Maze walls are faster to go through
   than around.
-- **Kill the Wizard quickly.** Every turn he lives is another
-  summoned monster, another stolen item, another cursed piece of
-  gear. He will come back (he always comes back), but the
-  intervals between his appearances give you breathing room.
+- **When the Wizard shows up, end the visit quickly.** Every turn
+  he's around is another summoned monster, stolen item or cursed
+  piece of gear. He will come back (he always comes back).
 - **The Amulet anchors you.** Level teleportation does not work
   while you carry it. Every step back to the surface must be
   climbed by foot.
@@ -9786,10 +9912,10 @@ died anyway. Slot by slot:
 | **Body** | Dragon scale mail | Gray (magic resistance) or silver (reflection) are the popular picks; blue (shock) also works. |
 | **Cloak** | Cloak of magic resistance | Or a robe for casters. Magic resistance blocks death rays and the touch-of-death spell. |
 | **Helm** | Helm of brilliance or helm of telepathy | Brilliance for casters; telepathy when you might be blind. |
-| **Gloves** | Gauntlets of power | Skip them only if you have a different STR strategy (e.g. a Knight with a +STR ring). |
+| **Gloves** | Gauntlets of power | Casters usually skip them (they raise spell failure). |
 | **Boots** | Speed boots | Extra actions help every role. |
 | **Shirt** | Hawaiian shirt or T-shirt | A free body slot under everything else. Heavy enchantment (typically blessed +4 or +5) buys several extra AC at no cost. |
-| **Shield** | Mostly skipped | Reflection comes from silver dragon scale mail or an amulet instead; two-weapon fighters can't use a shield anyway. |
+| **Shield** | Shield of reflection, for one-weapon fighters | Frees the body slot for gray dragon scale mail and the amulet slot for life saving. Two-weapon fighters and most casters skip shields. |
 | **Amulet** | Amulet of life saving | The "extra life" plan. |
 | **Ring (L)** | Free action | The Astral Plane is packed with paralyzing attacks; you want this on every step. |
 | **Ring (R)** | Slow digestion, conflict, or regeneration | Conflict is the standard Astral-Plane crowd-control choice. |
@@ -9853,7 +9979,7 @@ awaits. Easy, right?
 **A free wish on pickup.** The moment you pick up the Amulet of
 Yendor, your god grants you a single wish on the next turn. It
 fires automatically; you do not need to invoke it. Have your wish list
-ready *before* you reach the Sanctum: gauntlets of power, a +5
+ready *before* you reach the Sanctum: gauntlets of power, a +2
 weapon of your choice, a blessed cloak of [magic resistance](#damage-resistances), or
 whatever you are missing for the climb. You only get that wish once.
 A cursed potion of gain level does move you upward, but it still
@@ -9920,7 +10046,9 @@ at the Amulet in your pack:
 ##### Strategy
 
 You are no longer an explorer. You are a running back carrying the
-ball through the entire opposing team. Speed is everything.
+ball through the entire opposing team. Fewer turns mean fewer of the
+Wizard's visits, but the runners-up above died of hurried
+decisions.
 
 - **Run, don't fight.** Don't explore. Don't loot. Just go up.
   Every turn you spend fighting something optional is a turn the
@@ -9928,8 +10056,8 @@ ball through the entire opposing team. Speed is everything.
 - **Dig.** Use your wand of digging to reach staircases quickly.
   Straight lines through walls beat wandering through corridors.
 - **Zap problems away.** Teleportation wands move monsters out of
-  your path. Death wands remove them permanently. Use both
-  liberally.
+  your path. Death wands remove them permanently. Spend charges on
+  what blocks the path, and keep one escape in reserve.
 - **Casters: drop the Amulet to cast.** Carrying the Amulet drains an
   extra random amount, up to twice the spell's cost, before every
   cast, so you pay about double on average (up to triple), and the
@@ -10058,15 +10186,17 @@ eel or kraken wrapping you and pulling you under. Magical breathing
 removes that danger, but it is not required merely to stand on the
 level.
 
-**The standard tactic on arrival: genocide class `;`.** Read a
-scroll of genocide, target the entire `;` class (jellyfish,
+**One tactic on arrival: genocide class `;`.** A *blessed*
+scroll of genocide can take the entire `;` class (jellyfish,
 piranhas, sharks, giant eels, electric eels, krakens), and the
-plane instantly empties of anything that can drag you under.
-That is the right moment for that scroll. Class `;` is almost
-nowhere else in the game (a kraken occasionally appears in
-Medusa's pool, but that is the only other relevant encounter), and
-on the next plane it is irrelevant. Then
-find the portal and push through.
+plane instantly empties of anything that can drag you under. An
+uncursed scroll takes only one species; krakens and giant eels are
+the ones that drown people. Liches (`L`) and mind flayers (`h`,
+which takes the dwarves too) are the other common blessed targets.
+Then find the portal and push through.
+<!-- audit
+2026-12-05 strategy review: only a blessed scroll does class genocide (read.c do_class_genocide); the old text implied any scroll, and claimed `;` was almost nowhere else despite the Medusa and Castle eels.
+-->
 
 ##### The Astral Plane
 
@@ -10235,8 +10365,8 @@ altar.
 
 `#force` (or `#f`) pries a locked chest open with your wielded
 weapon when you don't have a lockpick or key. Bladed weapons risk
-breaking the blade on the lock; blunt weapons risk destroying the
-chest's contents.
+breaking the blade on the lock, so a spare dagger is the usual tool;
+blunt weapons risk destroying the chest's contents.
 
 #### Message history and redraw
 
@@ -11276,7 +11406,8 @@ wielded polearm at range via `a` (apply).
 That is less restrictive than it sounds. Monks start with strong
 martial arts and get better. Other classes can rely on spells,
 wands, and thrown daggers. A wielded cockatrice corpse still works
-(it's not a weapon). The main sacrifice is giving up the damage
+(it's not a weapon), provided you're wearing gloves; barehanded, the
+first thing it turns to stone is you. The main sacrifice is giving up the damage
 output of late-game artifact weapons.
 
 #### Pacifist
@@ -11293,8 +11424,9 @@ conflict do not break the conduct; displacing a pet into a fatal trap
 does. A pacifist run uses pets for fighting, conflict for crowds, and
 [Elbereth](#elbereth) to keep monsters at bay.
 
-Pacifist ascensions are possible but require deep knowledge of the
-dungeon's rules. The canonical late-game plan is a
+Nearly all experience comes from kills, so you stay at a low
+experience level, with few hit points, for a long time. Pacifist ascensions are possible but
+require deep knowledge of the dungeon's rules. The canonical late-game plan is a
 **figurine of an Archon** (wished for blessed, applied, and
 re-tamed if it comes out hostile) as your champion fighter, the spell of *charm
 monster* for crowd pacification, and a ring of conflict for fights
@@ -11659,6 +11791,9 @@ no markup or discount either way. The differences are about how
 Practical balance: park spare gold as credit at a shop you intend
 to keep visiting ([the Gnomish Mines](#the-gnomish-mines) general store is a popular
 choice), but don't deposit more than you expect to spend there.
+Credit can't pay a priest, though, and early on a priest's protection
+is often the best use of gold (see [Donating to
+Priests](#donating-to-priests)).
 
 (There is an old piece of shop cheese called *credit cloning*: drop
 a bag containing gold in the shop, then have your pet carry the bag
@@ -11836,8 +11971,10 @@ A few rules of thumb:
   jacinth. Don't sell off your "junk" gems before you've found an
   alignment-matching unicorn to feed them to. What matters is that
   *you* know it's real: the same gem thrown unidentified earns only +1
-  Luck (+2 if you've merely named the type). Touchstone first, then
-  throw.
+  Luck (+2 if you've merely named it). With a touchstone, test first
+  and throw for +5. Without one, name each unknown gem (any name)
+  before throwing: a real one earns +2 instead of +1, and the unicorn
+  rejects named glass, so you learn it's glass.
 - **The price column matters when selling and in your final score.**
 - **If you must drop some gems** (you're in a Mine's End slot-crunch,
   or you're consolidating before a stash), drop *duplicates of the
@@ -11849,8 +11986,11 @@ A few rules of thumb:
   zm), and a shop that does not deal in gems will not buy them at all.
 - **Worthless glass never costs luck.** Glass thrown at a unicorn is
   either rejected ("not interested in your junk") once you've
-  identified or named it as glass, or graciously accepted while it's
-  still unknown to you. The Luck risk only fires on *real* gems thrown to a
+  identified it or given it any name, or graciously accepted while
+  it's still unknown and unnamed.
+<!-- audit
+2026-12-05 strategy review: gem_accept: identified real +5 co-aligned; named (has_oname or oc_uname) real +2, named glass -> nogood/nopick and the unicorn rlocs; unknown real +1, unknown glass accepted (dothrow.c:2366-2440).
+--> The Luck risk only fires on *real* gems thrown to a
   **wrong-alignment** unicorn (random −3 to +3). Watch the wording:
   a unicorn accepts a real gem that raised your Luck *gratefully*,
   worthless glass that did nothing *graciously*.
