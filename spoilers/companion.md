@@ -147,9 +147,9 @@ Each step points to the section that explains it.
 - Stoning: acidic corpses cure (eat.c:866); stoning is a major trouble (pray.c:206-207).
 -->
 6. If nothing in the pack saves you, write down the death. NetHack is
-   very good at making each mistake memorable. Before the next game,
-   see [Things That Will Kill You](#things-that-will-kill-you), which
-   collects the common ones.
+   very good at making each mistake memorable. See [Things That Will
+   Kill You](#things-that-will-kill-you), which collects the common
+   causes.
 
 ::: web-only
 
