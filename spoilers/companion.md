@@ -6271,7 +6271,7 @@ are vegetarian only):
 ::: dense-table
 
 | Sym | Class | Eating verdict |
-|----|-------|----------------|
+|---|----------|-------------------------------------------------------------------|
 | `b` | Blobs | Acid blob acidic → acid/stone res\*. Quivering blob → poison res. Gelatinous cube → fire/cold/sleep/shock res. |
 | `j` | Jellies | Mostly acidic → acid/stone res\*. Blue jelly → cold/poison res. |
 | `F` | Fungi & molds | Molds by color → resistances (yellow→poison, brown→cold+poison, red→fire+poison); only yellow mold is poisonous to eat, but each conveys its resistance, so poison res is a common payoff. Green mold acidic → acid/stone res\*. **Lichen: safe, never rots — carry one.** Violet fungus → hallucination. |
@@ -6284,7 +6284,7 @@ are vegetarian only):
 ::: dense-table
 
 | Sym | Class | Eating verdict |
-|----|-------|----------------|
+|---|----------|-------------------------------------------------------------------|
 | `a` | Ants & insects | Mostly **poisonous** → poison res. Giant ant plain; fire ant → fire res. |
 | `c` | Cockatrices | **Never eat — petrifies (death).** Pyrolisk is safe → fire res. |
 | `d` | Dogs & canines | Little dog through large dog grant permanent aggravate monster unless you are a Cave Dweller or orc. Hell hounds → fire res; winter wolves → cold res; were-jackal/wolf leave no corpse. |
