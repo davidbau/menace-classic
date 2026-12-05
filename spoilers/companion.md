@@ -93,7 +93,7 @@ you alive.
 On a first descent, read [What to Pack](#what-to-pack), [The Golden
 Rules](#the-golden-rules-of-early-survival), and [Saving Yourself from
 Imminent Death](#delayed-deaths). Leave the tables and the endgame
-chapters alone until the dungeon gives you a reason to open them.
+chapters alone until you know you need them.
 
 During a game, use the contents and index as a field manual. Look up
 the monster in front of you, the message you just saw, or the object
@@ -117,21 +117,25 @@ Elbereth](#engravings) explain it.
 
 1. Check HP, hunger, encumbrance, and every status word.
 2. Look for the up stair, a door you can close, or another one-turn
-   escape. Inventory search comes after the obvious exit.
-3. If you cannot walk away, engrave `Elbereth` in dust before the
+   escape. If there is no obvious exit, check your inventory for one:
+   a scroll of teleportation to read, or a wand of digging to zap down
+   (`z`, then `>`) and fall through the hole to the level below. Some
+   levels block one or both.
+3. If you cannot walk away, engrave `Elbereth` in the dust (`E`, then
+   `-` to write with your fingers) before the
    monster reaches you. Use a permanent engraving when you have time.
    It does nothing against `@` humans and elves, minotaurs, or
    shopkeepers, nothing at all in Gehennom, and it vanishes if you
    attack from the square.
-4. Prayer can cure a life-threatening problem when your alignment and
+4. Prayer (`#pray`) can cure a life-threatening problem when your alignment and
    Luck are sound and enough time has passed. Low HP counts once you
    are at 5 or fewer, or at a fifth of your maximum or less (a sixth
    from XL 6, a seventh from XL 14). In Gehennom your god cannot help
    you at all, and asking may anger them.
 5. For stoning, eat a lizard or an acidic corpse (an acid blob will
-   do), or pray. For sliming, use fire. For illness, use blessed
+   do), or `#pray`. For sliming, use fire. For illness, use blessed
    healing or non-cursed extra healing. For strangulation, remove the
-   amulet or pray.
+   amulet or `#pray`.
 
 <!-- audit
 2026-12-03 yba-informed review vs NetHack-5.0 source:
@@ -141,7 +145,7 @@ Elbereth](#engravings) explain it.
 - Stoning: acidic corpses cure (eat.c:866); stoning is a major trouble (pray.c:206-207).
 -->
 6. If nothing in the pack saves you, write down the death. NetHack is
-   very good at making the same mistake memorable.
+   very good at making each mistake memorable.
 
 ::: web-only
 
@@ -426,7 +430,7 @@ you put them on (see [Armor improvements](#the-early-shopping-list)).
 You never have to wonder whether the cloak on the floor is safe to
 wear. You set out with a mace, a robe and shield, and four
 flasks of **holy water**, and you can always make more: set potions of
-water on an altar of your faith and pray, and the whole pile turns
+water on an altar of your faith and `#pray`, and the whole pile turns
 holy at once. Your god favors you at the altar in another way, too.
 When sacrifice yields your first artifact gift, it is guaranteed to
 be **Demonbane**, a blessed silver mace made to smite demons. Each
@@ -895,7 +899,7 @@ Here's a short list of common early deaths and how to prevent them:
 **Starvation.** Eat when you're Hungry (the status message), not when
 you're Weak or Fainting. If you are Hungry with no food, descend; a
 cleared floor will not grow a new ration. Weak already counts as a
-prayer emergency. At Fainting, eat or pray at once.
+prayer emergency. At Fainting, eat or `#pray` at once.
 
 **Floating eyes.** They're the `e` on the map. Small, blue, and
 seemingly harmless. If you hit one in melee, you'll be paralyzed, and

@@ -55,8 +55,8 @@ keep you alive.</p>
 <p>On a first descent, read <a href="#what-to-pack">What to Pack</a>, <a
 href="#the-golden-rules-of-early-survival">The Golden Rules</a>, and <a
 href="#delayed-deaths">Saving Yourself from Imminent Death</a>. Leave
-the tables and the endgame chapters alone until the dungeon gives you a
-reason to open them.</p>
+the tables and the endgame chapters alone until you know you need
+them.</p>
 <p>During a game, use the contents and index as a field manual. Look up
 the monster in front of you, the message you just saw, or the object you
 are about to use. The item chapters put the common, useful cases first;
@@ -79,21 +79,25 @@ href="#engravings">Engravings and Elbereth</a> explain it.</p>
 <ol type="1">
 <li>Check HP, hunger, encumbrance, and every status word.</li>
 <li>Look for the up stair, a door you can close, or another one-turn
-escape. Inventory search comes after the obvious exit.</li>
-<li>If you cannot walk away, engrave <code>Elbereth</code> in dust
-before the monster reaches you. Use a permanent engraving when you have
-time. It does nothing against <code>@</code> humans and elves,
-minotaurs, or shopkeepers, nothing at all in Gehennom, and it vanishes
-if you attack from the square.</li>
-<li>Prayer can cure a life-threatening problem when your alignment and
-Luck are sound and enough time has passed. Low HP counts once you are at
-5 or fewer, or at a fifth of your maximum or less (a sixth from XL 6, a
-seventh from XL 14). In Gehennom your god cannot help you at all, and
-asking may anger them.</li>
+escape. If there is no obvious exit, check your inventory for one: a
+scroll of teleportation to read, or a wand of digging to zap down
+(<code>z</code>, then <code>&gt;</code>) and fall through the hole to
+the level below. Some levels block one or both.</li>
+<li>If you cannot walk away, engrave <code>Elbereth</code> in the dust
+(<code>E</code>, then <code>-</code> to write with your fingers) before
+the monster reaches you. Use a permanent engraving when you have time.
+It does nothing against <code>@</code> humans and elves, minotaurs, or
+shopkeepers, nothing at all in Gehennom, and it vanishes if you attack
+from the square.</li>
+<li>Prayer (<code>#pray</code>) can cure a life-threatening problem when
+your alignment and Luck are sound and enough time has passed. Low HP
+counts once you are at 5 or fewer, or at a fifth of your maximum or less
+(a sixth from XL 6, a seventh from XL 14). In Gehennom your god cannot
+help you at all, and asking may anger them.</li>
 <li>For stoning, eat a lizard or an acidic corpse (an acid blob will
-do), or pray. For sliming, use fire. For illness, use blessed healing or
-non-cursed extra healing. For strangulation, remove the amulet or
-pray.</li>
+do), or <code>#pray</code>. For sliming, use fire. For illness, use
+blessed healing or non-cursed extra healing. For strangulation, remove
+the amulet or <code>#pray</code>.</li>
 </ol>
 <!-- audit
 2026-12-03 yba-informed review vs NetHack-5.0 source:
@@ -104,7 +108,7 @@ pray.</li>
 -->
 <ol start="6" type="1">
 <li>If nothing in the pack saves you, write down the death. NetHack is
-very good at making the same mistake memorable.</li>
+very good at making each mistake memorable.</li>
 </ol>
 <div class="web-only">
 <aside class="download-box">
@@ -516,9 +520,9 @@ href="#the-early-shopping-list">Armor improvements</a>). You never have
 to wonder whether the cloak on the floor is safe to wear. You set out
 with a mace, a robe and shield, and four flasks of <strong>holy
 water</strong>, and you can always make more: set potions of water on an
-altar of your faith and pray, and the whole pile turns holy at once.
-Your god favors you at the altar in another way, too. When sacrifice
-yields your first artifact gift, it is guaranteed to be
+altar of your faith and <code>#pray</code>, and the whole pile turns
+holy at once. Your god favors you at the altar in another way, too. When
+sacrifice yields your first artifact gift, it is guaranteed to be
 <strong>Demonbane</strong>, a blessed silver mace made to smite demons.
 Each worthy offering has a one-in-six chance to produce that first gift.
 You are a capable fighter who grows into a formidable caster of clerical
@@ -1026,7 +1030,8 @@ them:</p>
 <p><strong>Starvation.</strong> Eat when you’re Hungry (the status
 message), not when you’re Weak or Fainting. If you are Hungry with no
 food, descend; a cleared floor will not grow a new ration. Weak already
-counts as a prayer emergency. At Fainting, eat or pray at once.</p>
+counts as a prayer emergency. At Fainting, eat or <code>#pray</code> at
+once.</p>
 <p><strong>Floating eyes.</strong> They’re the <code>e</code> on the
 map. Small, blue, and seemingly harmless. If you hit one in melee,
 you’ll be paralyzed, and every monster in the vicinity will take free
