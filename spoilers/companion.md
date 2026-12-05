@@ -7283,13 +7283,21 @@ Credit cards are unlock-only.
 
 #### Light Sources
 
-**Oil lamps** and **candles** light dark corridors. A **magic lamp**
-burns indefinitely and can still be rubbed while lit. Rub it (`#rub`)
-and there's a 1-in-3 chance the djinni emerges, then a
-chance it grants you a wish (80% if the lamp is blessed, so
-~27% wish per rub overall), less if it isn't. Try again on the
-same lamp until the djinni shows. Use it for light until you can bless
-and rub it; lighting it does not consume the wish.
+<!-- audit 2026-12-05: lit magic lamp has no burn timer (timeout.c:1720); djinni
+out turns it into an oil lamp (apply.c:1823); #rub wields it (apply.c:1811);
+djinni out 1/3; wish 80% blessed, 20% uncursed, 5% cursed (potion.c:2833-2837).
+Reader feedback: the old text said to rub until the djinni came, with no trade-off. -->
+**Oil lamps** and **candles** light dark corridors, but they burn
+out. A **magic lamp** never does, which makes it a choice: keep it
+as a light that lasts all game, or release its djinni for a chance
+at a wish. Rubbing it (`#rub`, which also wields it) brings the
+djinni out 1 time in 3. A djinni from a blessed lamp grants a wish
+80% of the time; from an uncursed lamp only 20%, from a cursed one
+5%. Either way, once the djinni is out the lamp is an ordinary oil
+lamp. There's no hurry: you can carry it lit, bless it when you get
+the chance, and rub it when a wish would matter more to you than
+the light. It's a poor emergency button, though, since it can take
+several rubs before anything happens.
 
 The **Candelabrum of Invocation** is a unique candelabra found in
 [Vlad's Tower](#vlads-tower). It's one of three items needed for the invocation
@@ -8937,10 +8945,11 @@ travelers realize:
   it up. A reward for reaching the bottom of the dungeon. You can
   decline this wish if your kit is already complete; some
   minimalist ascenders skip it entirely on principle.
-- **Magic lamp:** Rubbing a blessed lamp summons the djinni 1-in-3
-  times; *if* it appears, it grants a wish 80% of the time, so
-  roughly 27% wish per rub. Keep rubbing. Either a magic lamp or a
-  magic marker is guaranteed in Orcus Town.
+- **Magic lamp:** Rubbing a blessed lamp brings out the djinni 1
+  time in 3, and it grants a wish 80% of the time. The lamp then
+  becomes an ordinary oil lamp, so the wish costs you a light that
+  never runs out; see [Light Sources](#light-sources). Either a
+  magic lamp or a magic marker is guaranteed in Orcus Town.
 - **Fountain:** roughly 1 in 30 quaffs summons a water demon, and
   *that* demon grants a wish only about 1-in-5 times on shallow
   floors (less on deeper ones), so a true wish chance closer to
