@@ -110,6 +110,10 @@ with [What Changed Since Last Time](#what-changed-since-last-time).
 #### Dungeon Emergency Checklist
 
 When a turn has gone bad, stop typing and read the messages again.
+This list is for the middle of a game; if a term in it is new to you,
+[Your First Descent](#your-first-descent), [Saving Yourself from
+Imminent Death](#delayed-deaths), and [Engravings and
+Elbereth](#engravings) explain it.
 
 1. Check HP, hunger, encumbrance, and every status word.
 2. Look for the up stair, a door you can close, or another one-turn
@@ -269,7 +273,8 @@ When a turn has gone bad, stop typing and read the messages again.
 
 Choose a **role**, **race**, and **alignment** before you enter the
 Mazes; together they determine your equipment, abilities, gods, and
-safe artifacts. For a first expedition, choose a **dwarven Valkyrie**
+which artifacts (the game's legendary weapons and armor) you can use
+safely. For a first expedition, choose a **dwarven Valkyrie**
 (a human one is a close second): she starts strong, resists cold,
 sees in the dark, and finds the Gnomish Mines full of neighbors
 instead of foes. If another role sounds more fun, take it: the first
@@ -415,8 +420,11 @@ conduct.
 
 **Priest** *(Any alignment, matching your god).* Your faith gives you
 an immediate read on every item's condition: blessed, cursed, or
-uncursed. You never have to wonder whether the cloak on the floor is
-safe to wear. You set out with a mace, a robe and shield, and four
+uncursed. Every object in the game is one of the three, and a cursed
+one works badly; cursed armor, rings, and weapons cannot be removed once
+you put them on (see [Armor improvements](#the-early-shopping-list)).
+You never have to wonder whether the cloak on the floor is safe to
+wear. You set out with a mace, a robe and shield, and four
 flasks of **holy water**, and you can always make more: set potions of
 water on an altar of your faith and pray, and the whole pile turns
 holy at once. Your god favors you at the altar in another way, too.
@@ -526,7 +534,9 @@ potions lying on the ground (see [Spellcasting](#spellcasting)).
 #### The Races
 
 Your race affects your starting and maximum attributes, and which
-intrinsics you get. No stat can go below 3; the table lists the
+*intrinsics* you get: abilities that are part of you rather than of
+anything you carry, such as seeing warm bodies in the dark
+(infravision) or resisting poison. No stat can go below 3; the table lists the
 maximum each race can reach for each attribute.
 
 | Race  | Str    | Int | Wis | Dex | Con | Cha | Intrinsics                     |
@@ -582,7 +592,8 @@ that measures how well you have kept your god's rules.
 
 Killing a hostile monster usually raises that number. Killing a
 peaceful monster costs every alignment 5 points, and murdering one
-also costs Luck. Some roles add rules of their own: Knights lose
+also costs *Luck*, a hidden score that tilts many of the game's random
+rolls for or against you (see [Luck and Fortune](#luck-and-fortune)). Some roles add rules of their own: Knights lose
 standing for striking helpless foes, and Samurai for attacking
 peaceful ones. A damaged record can be repaired through ordinary
 hostile kills and [sacrifice](#sacrifice).
@@ -628,20 +639,72 @@ than the main course. Grab every food
 ration you see, sure, but two or three is plenty to carry; you
 don't need to hoard. Tripe rations are for your pet, not for you.
 
-**A way to identify things.** In the early game, your primary
-identification tools are altars (drop items to see if they flash
-blessed/cursed), your pet (it is reluctant to step on cursed items), and
-experimentation. A scroll of identify is valuable, but you might
-not find one for a while. A touchstone identifies gems (an
-Archeologist or gnome can use an uncursed one; anyone else needs it
-blessed). But never pick up an unknown gray stone: one of them is the
-loadstone, which weighs as much as a suit of plate mail and refuses to
-leave your pack. Kick it first; if it goes "Thump!" and doesn't budge,
-walk away. At shops you will learn
-to recognize some items by their prices: the cheapest scroll is an
-identify scroll, and the cheapest potion is a healing potion. The
-full identification playbook is in [A Practical Identification
-Strategy](#a-practical-identification-strategy).
+**Armor improvements.** Your *Armor Class*, shown as `AC` on the status
+line, measures how hard you are to hit. An unarmored hero is AC 10, and
+**lower is better**: each piece you wear brings it down. The number in
+front of an item's name, like the Valkyrie's **+3** small shield, is its
+*enchantment*. Each plus on a piece of armor lowers your AC by one more,
+and each minus raises it.
+
+The main risk of trying on armor you find is a **curse**. Every object
+in the game is *blessed*, *uncursed*, or *cursed*, and unless you are a
+Priest you usually cannot tell which by looking. Cursed armor still
+protects you, but once you put it on you cannot take it off, and it
+often carries a negative enchantment. About one ordinary piece in eight
+is cursed. Even so, **a cursed suit, cloak, shield, or helmet is usually
+less dangerous than walking around unarmored.** You are stuck with it
+only until you find a scroll of remove curse or holy water, or until your
+god will answer a prayer about it (a cursed item is one of the minor
+problems in [Rule 4](#the-golden-rules-of-early-survival)). So while your
+AC is 6 or worse, put on the ordinary armor you find.
+
+A few kinds are worse than stuck. Some armor shows a description in
+place of its name, and the description could belong to any of several
+kinds, a different one each game:
+
+- **Boots and gloves.** Walking shoes, hard shoes, and jackboots are
+  plain boots, safe to wear. Any other boots, and any gloves, might be
+  fumble boots or gauntlets of fumbling (you trip over your own feet) or
+  levitation boots (you float, unable to take the stairs down or pick
+  anything up). These come cursed nine times in ten, so you could not
+  take them off. Wait until you can test them for a curse, as the next
+  entry describes.
+- **Helmets.** A leather hat, iron skull cap, or hard hat is a plain
+  helmet. A plumed, etched, crested, or visored helmet may be the helm of
+  opposite alignment, which glues itself to your head and changes which
+  god you serve; a conical hat may be a dunce cap, which glues itself on
+  and dulls your mind. Leave those until you know what they are.
+
+<!-- audit
+2026-12-05 new-player reading order, vs NetHack-5.0 source:
+- Armor curse odds: 9/10 x 1/11 cursed with spe -rne(3), else 1/10 blessed-or-not with +rne(3), else blessorcurse(10) (mkobj.c:1085-1097): about 12% of ordinary armor cursed, two thirds of it negatively enchanted. Fumble boots, levitation boots, helm of opposite alignment and gauntlets of fumbling are cursed 9 times in 10 (mkobj.c:1086-1091).
+- Shuffled appearances: helmet / helm of caution / helm of opposite alignment / helm of telepathy share plumed, etched, crested, visored (objects.h:475-487); leather hat, iron skull cap, hard hat are the elven, orcish and dwarvish helms (objects.h:445-453); cornuthaum and dunce cap are both "conical hat" (objects.h:457-466). Walking shoes, hard shoes, jackboots are low boots, iron shoes, high boots (objects.h:700-706); combat through snow boots are shuffled (objects.h:707-727); all four gloves are shuffled (objects.h:686-698).
+- Prayer: cursed levitation is a major trouble, fumbling and other cursed items minor (pray.c:228-254).
+-->
+
+**A way to identify things.** Many items, not only armor, come with a
+description in place of their name, and the descriptions are shuffled
+every game: one game's "bubbly potion" is healing, the next game's is
+sleeping. Identifying an item means learning two things: whether it is
+cursed, and what it really is.
+
+For curses, your early tools are altars and your pet. Drop an item on
+an altar (`_` on the map): a black flash means cursed, an amber flash
+blessed, and no flash uncursed. Your pet avoids stepping on cursed
+items. If it walks onto an item normally, the item is not cursed; if you
+see that it *"steps reluctantly onto"* the item, the item is cursed.
+
+For what an item is, your early tools are experimentation and shops. A
+scroll of identify is valuable, but you might not find one for a while.
+A touchstone identifies gems (an Archeologist or gnome can use an
+uncursed one; anyone else needs it blessed). But never pick up an
+unknown gray stone: one of them is the loadstone, which weighs as much
+as a suit of plate mail and, being cursed, refuses to leave your pack.
+Kick it first; if it goes "Thump!" and doesn't budge, walk away. At
+shops you will learn to recognize some items by their prices: the
+cheapest scroll is an identify scroll, and the cheapest potion is a
+healing potion. The full identification playbook is in [A Practical
+Identification Strategy](#a-practical-identification-strategy).
 <!-- price-ID verification (objects.h): scroll of identify base
 cost 20 (objects.h:1213, SCROLL cost field = 5th arg per macro at
 1182) is the cheapest scroll; potion of healing base cost 20
@@ -649,22 +712,12 @@ cost 20 (objects.h:1213, SCROLL cost field = 5th arg per macro at
 cheapest potion. Each is the unique 20-zm item in its class; the
 next cheapest are scroll of light (50) and potions of booze / fruit
 juice / see invisible / sickness (50). -->
-
-
-**Armor improvements.** At AC 6 or worse, with no altar or pet to test
-what you find, put on ordinary body armor, helmets, shields, and
-cloaks. A curse on one of those is usually less dangerous than walking
-around unarmored. Test boots and gloves first: cursed levitation,
-fumbling, or trapped hands can leave you unable to escape. Helmets
-hide two nasty exceptions: the helm of opposite alignment and the
-dunce cap both glue themselves to your head, and the first changes
-which god you serve. Plain helmets are fine; leave a fancy $50
-helmet or a conical hat until you know what it is.
 <!-- audit
 2026-12-03 yba-informed review vs NetHack-5.0 source:
 - Loadstone: wt 500, always generated cursed (mkobj.c:978-979), can't be dropped cursed (do.c:685), kick gives "Thump!" (dokick.c:575,688). Touchstone needs blessed except for Archeologists and gnomes (apply.c:2749-2750).
 - Helm of opposite alignment and dunce cap curse themselves on wearing (do_wear.c:462-482); half of the $50 helmets are opposite alignment (objects.h:476-487).
 - Excalibur odds 1/6 Knight, 1/30 other Lawfuls (fountain.c:403-404).
+2026-12-05: pet "steps reluctantly onto" a cursed item it cannot avoid (dogmove.c:1077, 1309-1312).
 -->
 
 **Your weapon.** Most roles should keep the weapon they started
@@ -741,7 +794,10 @@ answer them with.
 exchange, not when you are down to your last few hit points. Take the
 up stair if you can. Otherwise reach a door you can close, then a
 corridor. If there is no way out, engrave `Elbereth` in the dust with
-`E`, then `-`, before the monster reaches you.
+`E`, then `-`, before the monster reaches you. Most monsters will not
+attack you in melee while you stand on that word, though `@` humans and
+elves, minotaurs, and shopkeepers ignore it, and attacking from the
+square erases it (more in [Engravings and Elbereth](#engravings)).
 
 ```
   Bad: fighting in the open       Good: corridor chokepoint
@@ -809,7 +865,9 @@ go down.
 **Rule 6: Build your defenses.** In the first half of the game,
 your goal isn't treasure but the resistances that carry you
 through the late game. The three most important are
-**[magic resistance](#damage-resistances)**, **reflection**, and
+**[magic resistance](#damage-resistances)**, which turns aside death
+rays, polymorph traps, and many deadly spells; **reflection**, which
+bounces rays and gazes back at whoever sent them; and
 **[poison resistance](#damage-resistances)**. Poison resistance is
 an *intrinsic* from eating the right corpse: a killer bee, giant
 spider, yellow mold, or a [black pudding](#a-note-on-puddings)
