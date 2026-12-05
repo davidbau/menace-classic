@@ -110,32 +110,35 @@ with [What Changed Since Last Time](#what-changed-since-last-time).
 #### Dungeon Emergency Checklist
 
 When a turn has gone bad, stop typing and read the messages again.
-This list is for the middle of a game; if a term in it is new to you,
-[Your First Descent](#your-first-descent), [Saving Yourself from
-Imminent Death](#delayed-deaths), and [Engravings and
-Elbereth](#engravings) explain it.
+Each step points to the section that explains it.
 
-1. Check HP, hunger, encumbrance, and every status word.
+1. Check HP, hunger, encumbrance, and every status word. A few
+   messages start a countdown to death (see [Saving Yourself from
+   Imminent Death](#delayed-deaths)); hunger has its own stages (see
+   [How Hunger Works](#how-hunger-works)).
 2. Look for the up stair, a door you can close, or another one-turn
    escape. If there is no obvious exit, check your inventory for one:
    a scroll of teleportation to read, or a wand of digging to zap down
-   (`z`, then `>`) and fall through the hole to the level below. Some
-   levels block one or both.
+   (`z`, then `>`) and fall through the hole to the level below. For
+   more ways out, see [When the fight goes
+   badly](#when-the-fight-goes-badly).
 3. If you cannot walk away, engrave `Elbereth` in the dust (`E`, then
    `-` to write with your fingers) before the
    monster reaches you. Use a permanent engraving when you have time.
    It does nothing against `@` humans and elves, minotaurs, or
    shopkeepers, nothing at all in Gehennom, and it vanishes if you
-   attack from the square.
+   attack from the square (see [Elbereth](#elbereth)).
 4. Prayer (`#pray`) can cure a life-threatening problem when your alignment and
    Luck are sound and enough time has passed. Low HP counts once you
    are at 5 or fewer, or at a fifth of your maximum or less (a sixth
    from XL 6, a seventh from XL 14). In Gehennom your god cannot help
-   you at all, and asking may anger them.
+   you at all, and asking may anger them (see [Prayer](#prayer)).
 5. For stoning, eat a lizard or an acidic corpse (an acid blob will
    do), or `#pray`. For sliming, use fire. For illness, use blessed
    healing or non-cursed extra healing. For strangulation, remove the
-   amulet or `#pray`.
+   amulet or `#pray` (see [Saving Yourself from Imminent
+   Death](#delayed-deaths); for stoning, see
+   [Petrification](#petrification-stoning)).
 
 <!-- audit
 2026-12-03 yba-informed review vs NetHack-5.0 source:
@@ -145,7 +148,9 @@ Elbereth](#engravings) explain it.
 - Stoning: acidic corpses cure (eat.c:866); stoning is a major trouble (pray.c:206-207).
 -->
 6. If nothing in the pack saves you, write down the death. NetHack is
-   very good at making each mistake memorable.
+   very good at making each mistake memorable. Before the next game,
+   see [Things That Will Kill You](#things-that-will-kill-you), which
+   collects the common ones.
 
 ::: web-only
 
