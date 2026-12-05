@@ -129,9 +129,8 @@ Each step points to the section that explains it.
    shopkeepers, nothing at all in Gehennom, and it vanishes if you
    attack from the square (see [Elbereth](#elbereth)).
 4. Prayer (`#pray`) can cure a life-threatening problem when your alignment and
-   Luck are sound and enough time has passed. Low HP counts once you
-   are at 5 or fewer, or at a fifth of your maximum or less (a sixth
-   from XL 6, a seventh from XL 14). In Gehennom your god cannot help
+   Luck are sound and enough time has passed. A prayer can heal you if
+   you have 5 or fewer HP (more if your maximum HP is high). In Gehennom your god cannot help
    you at all, and asking may anger them (see [Prayer](#prayer)).
 5. For stoning, eat a lizard or an acidic corpse (an acid blob will
    do), or `#pray`. For sliming, use fire. For illness, use blessed
