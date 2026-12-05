@@ -66,6 +66,8 @@ Welcome to NetHack!
 
 ---
 
+::: print-only
+
 ## Before You Read Further
 
 
@@ -156,14 +158,6 @@ Each step points to the section that explains it.
    Kill You](#things-that-will-kill-you), which collects the common
    causes.
 
-::: web-only
-
-<aside class="download-box">
-<strong>Prefer to read offline?</strong> Print the <a href="book.pdf">book-format PDF</a> (A5 trim, <a href="cover.pdf">cover</a>).
-</aside>
-
-:::
-
 ---
 
 ## Table of Contents
@@ -231,6 +225,17 @@ Each step points to the section that explains it.
 44. [Intrinsic and Extrinsic Tables](#intrinsic-and-extrinsic-tables) — Properties you can attain and where they come from
 45. [What Changed Since Last Time](#what-changed-since-last-time) — What's new in 5.0 vs 3.6.x, and what to do about it
 46. [Acknowledgements](#acknowledgements) — Standing on the shoulders of giants
+
+:::
+
+::: web-only
+
+<aside class="download-box">
+<strong>Prefer to read offline?</strong> Print the <a href="book.pdf">book-format PDF</a> (A5 trim, <a href="cover.pdf">cover</a>).
+</aside>
+
+:::
+
 
 
 ## Part One: Before You Set Out
