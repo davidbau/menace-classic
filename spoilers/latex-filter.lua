@@ -48,8 +48,22 @@ local function maybe_set_bestiary_widths(blk)
       and headers[1] == "Name" and headers[2] == "Color"
       and headers[3] == "Lvl" and headers[7] == "Attacks"
       and headers[8] == "Notes" then
-    local widths = {0.18, 0.10, 0.04, 0.04, 0.04, 0.05, 0.25, 0.30}
-    for i = 1, 8 do
+    -- Print drops Color and MR% (the web keeps them): the bestiary was
+    -- 32 pages, and the name and notes carry what matters at the table.
+    local function drop_cell(rows, col)
+      for _, row in ipairs(rows) do table.remove(row.cells, col) end
+    end
+    for _, col in ipairs({6, 2}) do
+      table.remove(blk.colspecs, col)
+      drop_cell(blk.head.rows, col)
+      for _, body in ipairs(blk.bodies) do
+        drop_cell(body.head, col)
+        drop_cell(body.body, col)
+      end
+      drop_cell(blk.foot.rows, col)
+    end
+    local widths = {0.20, 0.05, 0.05, 0.05, 0.30, 0.35}
+    for i = 1, 6 do
       blk.colspecs[i][2] = widths[i]
     end
   end
@@ -713,6 +727,12 @@ function Pandoc(doc)
         end
 
         -- Non-Part ## headings stay at level 2 → \chapter
+      end
+
+      -- How to Use This Book shares the page of Before You Read Further:
+      -- a section of that chapter in print, not a chapter of its own.
+      if block.level == 3 and text == "How to Use This Book" then
+        block.level = 4
       end
 
       -- Shift ### → level 2 (chapter), #### → level 3 (section), etc.

@@ -751,9 +751,6 @@ and the ability to outrun a gnome lord. If your status line reads
 "Burdened," you're carrying more than you can use. You are also
 moving slow enough for some monsters to land two hits per one of
 yours. When your pile of stuff gets too heavy, drop the non-essentials.
-Careful about what you leave for monsters, though. They can pick up what you drop, and they can loot containers.
-You can drop stuff a level up; monsters don't carry stashes between
-levels.
 
 ---
 
@@ -980,23 +977,6 @@ of the time, along with every potion inside.
 ---
 
 ## Part Two: Dungeon Sights
-
-The map is full of punctuation, but only a few marks should stop you
-in your tracks. Read [Points of Interest](#points-of-interest) when
-you find dungeon furniture and [Branches and Landmarks](#branches-and-landmarks)
-before taking an unfamiliar stair. The field guide is meant for
-lookup: find the letter, then follow the link if the short warning is
-not enough.
-
-```{=latex}
-\vspace*{0.6in}
-```
-
-```{=latex}
-% The map follows immediately after this opening page. Lower the
-% chapter opener so TeX has less room to stretch the short paragraphs.
-\vspace*{0.4in}
-```
 
 ### The Lay of the Land
 
@@ -2647,14 +2627,6 @@ messages still come through.)
 ---
 
 ## Part Three: Survival
-
-When the game pauses on a dangerous turn, begin with [Saving Yourself
-from Imminent Death](#delayed-deaths). For ordinary fights, the short
-rule is simpler: enter at full HP, decide whether you are winning after
-the first exchange, and know which stair or door you will use if not.
-[Elbereth](#elbereth) belongs in the same mental kit as prayer and a
-healing potion; use it before the monster is adjacent.
-
 
 
 ### Saving Yourself from Imminent Death {#delayed-deaths}
@@ -5162,10 +5134,6 @@ and luck all factor in.
 
 ## Part Four: Gear and Provisions
 
-Most objects in NetHack arrive disguised. Their appearance may change
-from game to game, but their price, weight, material, and behavior do
-not. That section turns those fixed clues into decisions: what to test,
-what to wear, what to save, and what to leave alone.
 
 ### A Practical Identification Strategy
 
@@ -8287,11 +8255,6 @@ times.
 
 ## Part Five: Mastery and Endgame
 
-By the middle game, survival depends less on what the dungeon happens
-to drop and more on what you build from it: trained skills, managed
-Luck, spells you can cast reliably, and a kit assembled for threats
-you have not met yet. The chapters here explain those systems before
-the route descends into Gehennom.
 
 ### Spellcasting
 
@@ -12789,7 +12752,17 @@ scales with rank.
 2026-07-30 accuracy pass vs NetHack-5.0 monsters.h: no corrections. ~100% of the numeric columns (Lvl/Spd/AC/MR), color, and full attack lists verified across all ~55 tables, including the tricky cases (floating eye 0d70, black dragon disint, AD_DRST-as-poison stings, deferred/#if0 monsters correctly excluded).
 -->
 
+::: web-only
+
 Every monster you might meet, grouped by map symbol. **Lvl** is base monster level. **Spd** is movement rate (12 is normal player speed). **AC** is armor class (lower is better). **MR** is the percentage chance the monster resists your spells and magic attacks. **Attacks** lists each mode, damage roll, and side effect; attacks separated by `·` can all occur in one turn. **Notes** lists traits that change the fight, such as flight, seeing invisible, regeneration, or a poisonous corpse.
+
+:::
+
+::: print-only
+
+Every monster you might meet, grouped by map symbol. **Lvl** is base monster level. **Spd** is movement rate (12 is normal player speed). **AC** is armor class (lower is better). **Attacks** lists each mode, damage roll, and side effect; attacks separated by `·` can all occur in one turn. **Notes** lists traits that change the fight, such as flight, seeing invisible, regeneration, or a poisonous corpse. The web edition also gives each monster's color and magic resistance.
+
+:::
 
 #### Ants and insects `a`
 <!-- audit
@@ -14717,7 +14690,7 @@ to punish an old reflex.
 
 ```{=latex}
 \begin{multicols}{2}
-\footnotesize\raggedright\setlength{\parskip}{0.15em plus 0.05em}
+\footnotesize\raggedright\setlength{\parskip}{0pt plus 0.05em}
 \setlength{\parindent}{0pt}
 \hyphenpenalty=10000\exhyphenpenalty=10000
 
