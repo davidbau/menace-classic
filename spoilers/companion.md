@@ -90,7 +90,8 @@ you alive.
 
 ### How to Use This Book
 
-On a first descent, read [What to Pack](#what-to-pack), [The Golden
+On a first descent, the most useful places to start are [What to
+Pack](#what-to-pack), [The Golden
 Rules](#the-golden-rules-of-early-survival), and [Saving Yourself from
 Imminent Death](#delayed-deaths). Leave the tables and the endgame
 chapters alone until you know you need them.
@@ -279,14 +280,14 @@ Each step points to the section that explains it.
 - strategy aligned with NetHackWiki Valkyrie, Excalibur: Valkyrie is widely cited as the easiest beginner role; Knight 1-in-6 Excalibur dip at XL 5+ confirmed (https://nethackwiki.com/wiki/Valkyrie, https://nethackwiki.com/wiki/Excalibur)
 -->
 
-Choose a **role**, **race**, and **alignment** before you enter the
-Mazes; together they determine your equipment, abilities, gods, and
+You choose a **role**, **race**, and **alignment** before you enter
+the Mazes; together they determine your equipment, abilities, gods, and
 which artifacts (the game's legendary weapons and armor) you can use
-safely. For a first expedition, choose a **dwarven Valkyrie**
-(a human one is a close second): she starts strong, resists cold,
+safely. For a first expedition, you might want to consider a
+**dwarven Valkyrie** (a human one is a close second): she starts strong, resists cold,
 sees in the dark, and finds the Gnomish Mines full of neighbors
-instead of foes. If another role sounds more fun, take it: the first
-few deaths teach more than the character menu does.
+instead of foes. If another role sounds more fun, take it: you'll
+learn a lot no matter what role you play.
 
 #### The Roles
 
