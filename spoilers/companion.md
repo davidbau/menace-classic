@@ -540,8 +540,8 @@ long way, but the demons of Gehennom hurl magic that ignores armor and
 hit points alike, so line up magic resistance and reflection before
 you enter Gehennom.
 
-**Wizard** *(Neutral or Chaotic).* You set out already holding a treasure most adventurers spend
-the whole game hoping to find: a **cloak of magic resistance**, which
+**Wizard** *(Neutral or Chaotic).* You set out already holding a treasure other roles can search
+the whole game for: a **cloak of magic resistance**, which
 turns aside a whole category of deadly magic from the very first turn.
 Around it you carry a quarterstaff, a wand, a pair of rings, a handful
 of potions and scrolls, a magic marker, and the **force bolt** spell
@@ -653,8 +653,8 @@ weaknesses.
 
 #### The Early Shopping List
 
-**A source of nutrition.** You will get hungry. It happens faster
-than you think. But your main food source isn't going to be the
+**A source of nutrition.** You will get hungry, but your main
+food source isn't going to be the
 rations in your pack. Unless you're playing a vegetarian role,
 **most of your food in the early dungeon is the corpses of the
 things you kill.** Eat fresh kills as you go (`e`, then choose the
@@ -2165,7 +2165,7 @@ entering her level:
 
 - **Reflection** (amulet, shield, or silver dragon scale mail).
   Her gaze bounces back and stones her instead. That is the
-  cleanest solution and the one most players use.
+  cleanest solution.
 - **Blindfold or towel.** Wear it before entering line of sight.
   You'll need [telepathy](#senses-and-perception) or monster detection to navigate while
   blind. Works perfectly but makes the level harder to explore.
@@ -2432,7 +2432,7 @@ trap, but it triggers a 20 + 3d6 damage blast at the trap's square
 in the process; not a silent defuse.
 
 Iron footwear (iron shoes or kicking boots) absorbs a
-surprising amount of trap punishment in 5.0: no leg damage from a
+lot of trap punishment in 5.0: no leg damage from a
 bear trap, no spikes from a spiked pit, no polymorph from a
 polymorph trap (your shoes shift instead), and a positively-
 enchanted pair eats an anti-magic field's drain by losing one
@@ -8445,8 +8445,8 @@ book into a sure one.
 cast spells more reliably, and can train every school, four of them
 (attack, divination, escape and matter) to Expert. A well-built
 Wizard can eventually learn *every* spell in the game, which is the
-closest the Mazes come to letting you cheat. **Monks** are the
-surprising second. They have access to all seven spell schools too,
+closest the Mazes come to letting you cheat. **Monks** come
+second. They have access to all seven spell schools too,
 and their no-body-armor restriction helps casting because
 metal body armor adds a failure penalty; the monk-favored robe grants
 a bonus. Priests and Healers cast well in their
@@ -11405,7 +11405,7 @@ weapon-tool item in melee while it's in your `w`ielded slot. The
 one ranged exception that *does* break the conduct: using a
 wielded polearm at range via `a` (apply).
 
-That is less restrictive than it sounds. Monks start with strong
+Monks start with strong
 martial arts and get better. Other classes can rely on spells,
 wands, and thrown daggers. A wielded cockatrice corpse still works
 (it's not a weapon), provided you're wearing gloves; barehanded, the
