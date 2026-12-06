@@ -438,7 +438,7 @@ other role. To keep the combat bonuses, stay light and
 unburdened. Any body armor costs 20 points of accuracy, a shield cancels your
 martial bonus, and metal on your head, hands, or feet clouds your
 magic, so you fight best in little more than the **robe** you begin
-in, which sharpens your spellcasting rather than dulling it. Guard
+in, which helps your spellcasting. Guard
 the robe and keep to the vegetarian diet if you want to preserve your
 conduct.
 
@@ -474,8 +474,7 @@ pieces of woodcraft are worth remembering. Your finest arrows, the enchanted
 **+2** stack, break far less often than ordinary ones, so save them
 for real fights and spend the cheap arrows on the harmless newts of
 the first level. And your place is at range: step back, keep a wall at
-your shoulder, and let the arrows do the work rather than trading
-blows on the front line.
+your shoulder, and let the arrows do the work.
 
 **Rogue** *(Chaotic).* A thief in the dark, quick with a blade and
 quieter on your feet. You travel light: a short sword, a fistful of
@@ -510,9 +509,8 @@ already fearsome up close.
 Hawaiian shirt, a credit card, an **expensive camera**, a small
 mountain of **+2 darts**, a couple of healing potions, and four
 scrolls of magic mapping. You have almost no armor, few hit points,
-and no real weapon, so early on nearly anything can kill you. Your
-survival hangs on cleverness rather than muscle. The camera is the
-trick: a flash blinds whatever is bearing down on you, and
+and no real weapon, so early on nearly anything can kill you. You
+survive by your wits and your camera: a flash blinds whatever is bearing down on you, and
 a blinded monster is one you can pepper with darts from a safe
 distance while your pet closes in to finish it. Save the mapping
 scrolls for the levels that look most dangerous. Shopkeepers can smell
@@ -1779,7 +1777,7 @@ Any altar, matching or not, tells blessed from cursed when you drop
 things on it (just not while you're blind); a co-aligned one is also
 where you'll want to sacrifice. The Minetown priest can also
 grant permanent AC reductions. A qualifying first donation grants
-2–4 points of intrinsic protection, not just one. The price and
+2–4 points of intrinsic protection. The price and
 threshold are easy to misread, so use the full table in
 [Donating to Priests](#donating-to-priests).
 <!-- audit
@@ -2533,8 +2531,7 @@ to stop and search a few times.
 - **Blessed scroll of magic mapping** shows every secret door on the level (only the blessed version)
 
 If the down stair is already known, take it. Wall-tapping is for a
-level whose exit or special room is still missing, not a ritual to
-perform on every floor.
+level whose exit or special room is still missing.
 
 <!-- audit
 2026-05-18:
@@ -3430,7 +3427,7 @@ The monsters will mill around you looking confused and angry,
 which is exactly how you want them. Step off Elbereth before
 resuming the fight. Any attack from on top defiles the
 engraving and costs you alignment ("you feel like a
-hypocrite"). Elbereth is a rest stop, not a firing position.
+hypocrite").
 
 ##### Ranged and Frightened Monsters
 
@@ -4822,8 +4819,7 @@ answer is no, find another way.
 
 **Prayer timeout tracking.** The game does not show the number,
 except through the sacrifice messages below. About 450 turns is the
-average, not a promise; use a thousand as the safe rule when the run
-gives you that much room.
+average; a thousand is safer when the run gives you that much room.
 
 #### Turning Undead
 
@@ -5225,7 +5221,7 @@ every corpse yourself.
 
 If your companion falls in battle,
 stand on its corpse at a co-aligned altar and pray. That is a
-last resort, not a renewable strategy: prayer timeout, alignment,
+last resort: prayer timeout, alignment,
 and luck all factor in.
 
 ---
@@ -5386,7 +5382,7 @@ shopkeeper keeps a one-third buy surcharge. Sell prices are
 unaffected.
 
 **After a fight.** If you actually attacked a shopkeeper rather
-than just running up a debt, they want blood, not gold. You can
+than just running up a debt, they turn hostile, but you can
 still buy them off. Press `p` to offer 1000 gold pieces, which
 you must have in hand. If you are the shop's registered customer
 the offer fails about one time in three, wasting the gold and
@@ -5776,8 +5772,8 @@ Spare potions give hints too: `#dip` one into the sink to pour it down
 the drain. Most release a wisp of vapor with the same effect as
 smelling a broken bottle; oil leaves an oily film, acid unclogs the
 drain, levitation backs the sink up, polymorph changes the sink
-itself, and several just do nothing. The potion is used up, so treat
-it as a hint, not an identification, and expect the pipes to burst
+itself, and several just do nothing. The potion is used up, and the result is
+only a hint; expect the pipes to burst
 now and then.
 <!-- audit
 2026-12-03 yba-informed review vs NetHack-5.0 source:
@@ -5871,8 +5867,7 @@ a quarter end up cursed, and half stay uncursed) and leaves
 already-cursed items cursed. A non-blessed confused scroll only
 touches your worn and wielded gear (plus loadstones and active
 leashes); a blessed confused scroll touches your whole inventory.
-So it's a way to get a few cheap blessings on worn items, not a
-curse-removal tool. Don't read it confused if you need to uncurse
+So it can cheaply bless a few worn items. Don't read it confused if you need to uncurse
 something.
 
 **Rings.** First, confirm the ring is not cursed (altar or pet test).
@@ -6250,8 +6245,8 @@ gives the aggravate monster intrinsic. Cave Dwellers and orcs are exempt.
 #### Useful Corpse Effects
 
 Eating for intrinsics pays off through the early
-and mid game. Each resistance is a *chance* per eat, not a guarantee,
-so eat *every* one you find, not just the first. The tables below
+and mid game. Each eat gives only a *chance* at the resistance,
+so it pays to eat every one you find. The tables below
 give a verdict for every monster symbol: each row's **general** ruling
 plus the members that differ. Eat corpses **fresh** (much over fifty
 turns old risks food poisoning), and a `*` marks a resistance that is
@@ -6783,7 +6778,7 @@ piece of armor. (Uncursed or blessed strips erodeproofing instead.)
 four to bless, one in four to curse, and one in two to leave alone.
 An unblessed scroll reaches only worn and wielded gear, loadstones,
 and active leashes; only a blessed scroll reaches the whole main
-inventory. It is a gamble, not a curse-removal method.
+inventory.
 
 **Confused taming** widens the scroll's reach from a 3×3 area
 around you to 11×11. The trick is scroll-only; confused charm
@@ -7302,9 +7297,9 @@ bags that eat other bags.
 | Ice box        | 900    | Preserves corpses from rotting           |
 
 Note the weights. Sacks are 15 (carry one). Boxes and chests are
-furniture, not luggage: a large box weighs 350, a chest 600, an
-ice box 900, comparable to your *entire* carrying capacity. Use
-them as floor stash, not as something to drag from level to level.
+heavy: a large box weighs 350, a chest 600, an
+ice box 900, comparable to your *entire* carrying capacity. They
+make good floor stashes.
 
 A **bag of holding** changes the effective weight of its contents:
 blessed quarters it, uncursed halves it, and cursed doubles it.
@@ -7742,8 +7737,7 @@ different altar on the Astral Plane. The price is steep: it curses
 itself as you put it on, wipes out any Protection you bought from
 priests, resets your alignment standing to zero, can make your own
 aligned artifacts blast you, and putting it on on the Astral Plane
-brings the Furies down on you. Treat it as a desperate trick, not a
-routine optimization.
+brings the Furies down on you.
 
 ##### Gloves
 
@@ -10028,8 +10022,7 @@ at the Amulet in your pack:
   at the Chaotic altar, since the altar check uses your
   *current* alignment, and the helm also curses itself, wipes your
   bought Protection, zeroes your alignment standing, and can turn
-  your aligned artifacts against you. A desperate trick, not a free
-  lunch.
+  your aligned artifacts against you.
   <!-- audit
   2026-12-03 yba-informed review vs NetHack-5.0 source:
   - Helm of opposite alignment: curses on wear (do_wear.c:462-486), zeroes u.ublessed (attrib.c:1326), record 0, artifact recheck, Furies on Astral (attrib.c:1344-1359).
@@ -10070,8 +10063,8 @@ decisions.
   instead.
 
 If
-you packed well at the Castle and your resistances are solid, that
-is a sprint, not a marathon. Once you reach the top of the Dungeons
+you packed well at the Castle and your resistances are solid, you
+can make the climb quickly. Once you reach the top of the Dungeons
 of Doom, the final staircase leads to the Elemental Planes: the
 last obstacle between you and divinity.
 
@@ -11778,8 +11771,8 @@ to gold.
 **Is paying from credit better or worse than paying in gold?** The
 price itself is identical: credit is deducted from the *post-
 Charisma, post-Tourist, post-angry* cost at a strict 1:1 ratio, with
-no markup or discount either way. The differences are about how
-*safe* and *liquid* your money is, not how far it stretches:
+no markup or discount either way. The differences are in how
+*safe* and *liquid* your money is:
 
 - **Better** in that leprechauns cannot steal it and it adds no carry
   weight. A shop you'll come back to can serve as a bank.
@@ -14795,7 +14788,7 @@ to punish an old reflex.
 - **Pouring a potion down a sink (`#dip` it into one) gives a clue.**
   Most release a whiff of vapor with the same effect as smelling a
   broken bottle, a few react in their own way, and several do nothing.
-  The potion is used up, so treat it as a hint, not an identification.
+  The potion is used up, and the result is only a hint.
 - **Chain lightning** is a new level-2 attack spell that jumps through
   nearby monsters. New **themed rooms** populate ordinary levels, and
   four new species appear: displacer beast, genetic engineer, gold
