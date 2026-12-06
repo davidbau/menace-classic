@@ -3311,10 +3311,9 @@ and you fall in regardless.</p>
 </tr>
 </tbody>
 </table>
-<p>Fire traps threaten your pack, not just your health. The fire itself
-hurts, but the danger is what happens to your inventory: scrolls burn,
-potions shatter, and that stack of twenty scrolls of identify you’ve
-been hoarding is suddenly ash. <a href="#damage-resistances">Fire
+<p>A fire trap hurts, but you can lose more from your pack: scrolls
+burn, potions shatter, and that stack of twenty scrolls of identify
+you’ve been hoarding is suddenly ash. <a href="#damage-resistances">Fire
 resistance</a> saves your skin but <em>not</em> your belongings. Items
 inside a <em>sack</em> or <em>oilskin sack</em> survive the trap; the
 sack itself absorbs the burn. <a href="#gehennom">Gehennom</a> is
@@ -4743,10 +4742,10 @@ level). If a slow monster such as a zombie has worn you down, you can
 walk away, rest, and come back to finish it. That doesn’t work against
 anything as fast as you, which simply follows, or against trolls,
 vampires and the Wizard of Yendor, which regenerate every turn.</p>
-<p>The hard part is choosing the moment: many characters die in a fair
-fight that ran one exchange too long. Leave while you still have the HP
-to reach the stairs. A scroll or wand of teleportation, or a prayer,
-ends a fight at any distance. Dead adventurers do not get second chances
+<p>You have to choose the moment: many characters die in a fair fight
+that ran one exchange too long. Leave while you still have the HP to
+reach the stairs. A scroll or wand of teleportation, or a prayer, ends a
+fight at any distance. Dead adventurers do not get second chances
 (unless wearing an amulet of <a href="#special-and-utility">life
 saving</a>). <!-- audit
 2026-12-05 strategy review vs NetHack-5.0 source and yba:
@@ -4859,19 +4858,19 @@ escape ready.</p>
 their depth or appearance would suggest. They come in packs, move faster
 than you, or have one attack you cannot afford to take.</p>
 <p><strong>The <a href="#the-gnomish-mines">Gnomish Mines</a> are a top
-killer.</strong> The danger is the layout: Mines rooms are large open
-caves where four or five armed opponents have plenty of room to swarm
-around you. Use ranged attacks, or look for natural pinch points where
-the cave walls narrow. Dwarves hit far harder than gnomes: one swinging
-a mattock does up to 12 damage a blow, enough to drop a fresh hero in
-two hits, so treat every <code>h</code> carrying a pick or mattock as
-the most dangerous thing in the Mines (and take its tool when it dies).
-Gnomish wizards (the first spellcasting enemy you meet) blast you with
-psychic bolts and can heal and hasten themselves. Lords and kings appear
-deeper, with differently colored <code>G</code> and <code>h</code>
-glyphs. Scout the first Mines level, but come back with about XL 5, AC 5
-or better, full HP, a throwing stack, and one escape item. Sleep
-resistance helps, but is not a reason to wait forever.</p>
+killer.</strong> You fight in large open caves, where four or five armed
+opponents have room to surround you. Use ranged attacks, or look for
+natural pinch points where the cave walls narrow. Dwarves hit far harder
+than gnomes: one swinging a mattock does up to 12 damage a blow, enough
+to drop a fresh hero in two hits, so treat every <code>h</code> carrying
+a pick or mattock as the most dangerous thing in the Mines (and take its
+tool when it dies). Gnomish wizards (the first spellcasting enemy you
+meet) blast you with psychic bolts and can heal and hasten themselves.
+Lords and kings appear deeper, with differently colored <code>G</code>
+and <code>h</code> glyphs. Scout the first Mines level, but come back
+with about XL 5, AC 5 or better, full HP, a throwing stack, and one
+escape item. Sleep resistance helps, but is not a reason to wait
+forever.</p>
 <p><strong>Sleep without resistance is a near-instadeath.</strong> A
 homunculus (<code>i</code>) bite, a sleeping-gas trap, or later an
 orange dragon or Nazgul breath puts you to sleep for several turns. If
@@ -5016,8 +5015,8 @@ explored. Few monsters set an early character back this hard.</p>
 <p><strong>Only theft.</strong> Both claws use the same attack: each
 takes either an item from your pack or something you are wearing. She
 costs you gear, not hit points.</p>
-<p><strong>Defenses.</strong> The rule is never to let a nymph reach
-melee range. Kill at range (darts, force bolt, a wand of anything). <a
+<p><strong>Defenses.</strong> Keep nymphs out of melee range if you can.
+Kill at range (darts, force bolt, a wand of anything). <a
 href="#elbereth">Engrave <strong>Elbereth</strong></a>: nymphs respect
 it until you step off. Or drop your most irreplaceable items on the
 floor before approaching. Whatever’s not in your pack can’t be stolen.
@@ -5435,13 +5434,12 @@ Medusa, Vlad, your quest leader and nemesis) are removed; any statues of
 unique monsters are silently swapped for doppelgangers in their
 guise.</li>
 </ul>
-<p><strong>Bones-level dangers.</strong> The 80% curse rate is the
-obvious one, but the subtler danger is that bones-level
-<em>monsters</em> can be far above the level’s normal difficulty.
-Whatever killed the previous adventurer is usually still there, and
-often far too strong for the depth. Treat any above-depth monster on a
-bones level as a reason to retreat, not engage: if you aren’t ready for
-it, leave and come back when you are.</p>
+<p><strong>Bones-level dangers.</strong> Besides the 80% curse rate,
+bones-level <em>monsters</em> can be far above the level’s normal
+difficulty. Whatever killed the previous adventurer is usually still
+there, and often far too strong for the depth. Treat any above-depth
+monster on a bones level as a reason to retreat, not engage: if you
+aren’t ready for it, leave and come back when you are.</p>
 <p><strong>Opting out.</strong> Set <code>OPTIONS=bones=false</code> in
 your rcfile if you want a bones-free run. That blocks both
 <em>creating</em> bones (your own death won’t generate a file) and
@@ -8633,15 +8631,15 @@ feeds the main healing chain. If you find a stack of each, that is a way
 to manufacture gain-level potions rather than wait for the dungeon to
 drop them.</p>
 <p><strong>Chained alchemy climbs two at a time.</strong> Alchemy
-upgrades a stack of potions into a better one, and the healing chain
-(healing → extra healing → full healing) is the classic run. A dip
-transmutes a good batch of <em>fresh</em> potions at once, up to seven
-or eight, but everything alchemy produces comes out <em>diluted</em>,
-and a diluted stack converts only two per dip. So the first step of a
-chain can be a big batch, while every step after works on the diluted
-output of the last and moves just two potions at a time. Diluted potions
-work fine (a home-brewed full healing heals exactly like a found one);
-the dilution only limits chained alchemy.</p>
+upgrades a stack of potions into a better one, and you can climb the
+healing chain (healing → extra healing → full healing). A dip transmutes
+a good batch of <em>fresh</em> potions at once, up to seven or eight,
+but everything alchemy produces comes out <em>diluted</em>, and a
+diluted stack converts only two per dip. So the first step of a chain
+can be a big batch, while every step after works on the diluted output
+of the last and moves just two potions at a time. Diluted potions work
+fine (a home-brewed full healing heals exactly like a found one); the
+dilution only limits chained alchemy.</p>
 <p>Alchemy carries an explosion risk: roughly 10% on any non-water
 combination. An alchemy smock (if you find one) reduces that to about 1
 in 30. Do your chemistry in an isolated room, away from your stash, and
@@ -8928,8 +8926,8 @@ href="#recharging">Recharging</a>. <!-- audit
 --></p>
 <p><span id="scroll-genocide"></span> <strong>Genocide.</strong>
 Uncursed eliminates a single species; blessed wipes an entire monster
-class from the game forever. Liches (<code>L</code>) are the usual
-blessed target. <strong>Do not blessed-genocide a class that contains
+class from the game forever. You might save a blessed one for liches
+(<code>L</code>). <strong>Do not blessed-genocide a class that contains
 your own race or role.</strong> Dwarves are <code>h</code>, Gnomes are
 <code>G</code>, Elves and Humans are <code>@</code>, Orcs are
 <code>o</code>; a blessed scroll targeting one of those ends the game
@@ -9437,8 +9435,7 @@ bars. A green dragon shrugs off poisonous corpses.</li>
 </ul>
 <p>Without polymorph control, a failed Constitution check can cause
 system shock for up to 30 HP. Cursed polymorph objects do not strip
-control; the danger is transforming without it. Do not try at low
-HP.</p>
+control. Without control, do not try at low HP.</p>
 <p>A wand of polymorph zapped at a <em>pile</em> of junk items
 reshuffles each one into a random item of the same class. That trick is
 called “polypiling,” because it can turn a pile of dross into a
@@ -10880,10 +10877,11 @@ two-weapon flavor.</li>
 <code>f</code>). A silver dagger off-hand pairs well against
 silver-haters.</li>
 <li><strong>Valkyrie or Knight:</strong> long sword primary, off-hand at
-Skilled with a silver dagger. The cost is the shield slot, and with it
+Skilled with a silver dagger. You give up the shield slot, and with it
 the shield’s AC (or reflection).</li>
 <li><strong>Barbarian:</strong> caps at Basic; the to-hit penalty
-swallows the benefit, so a single good weapon is the better call.</li>
+swallows the benefit, so you are better off with a single good
+weapon.</li>
 <li><strong>Rangers can two-weapon, but never train it past
 unskilled</strong> (a −9 to-hit penalty), so a single good weapon
 usually wins.</li>
@@ -11242,13 +11240,13 @@ auto-fires in all eight directions without a target prompt, deals 2d6
 per hit, and stops dead at any peaceful or tame monster, so you can
 clear a hostile room without lighting up your pet or a shopkeeper down
 the hall. Shock-resistant hostiles eat one hit, then end that beam.</p>
-<p>If the <code>+</code> menu shows <strong>100% fail</strong>, the
-problem is usually equipment or skill, not the spellbook. Remove a
-shield first, then metal body armor, helm, gloves, or boots; raise the
-role’s casting stat and train the spell’s school. A robe halves the
-metal-suit penalty, and wielding a quarterstaff gives a small bonus.
-Every shield imposes a flat penalty, and shields heavier than 30 weight
-quarter the final chance.</p>
+<p>If the <code>+</code> menu shows <strong>100% fail</strong>, your
+armor or skill is usually to blame. Remove a shield first, then metal
+body armor, helm, gloves, or boots; raise the role’s casting stat and
+train the spell’s school. A robe halves the metal-suit penalty, and
+wielding a quarterstaff gives a small bonus. Every shield imposes a flat
+penalty, and shields heavier than 30 weight quarter the final
+chance.</p>
 </section>
 <section id="mana-management" class="level4">
 <h4>Mana Management</h4>
@@ -13680,9 +13678,9 @@ from the Castle wand.</p>
 <h4>The Wizard’s Tower</h4>
 <p>A sequence of three special Gehennom levels. The portal enters at the
 bottom; the <strong>Wizard of Yendor</strong> and <strong>Book of the
-Dead</strong> wait at the top. His attacks are survivable; the problem
-is that he keeps coming back. He teleports to you, summons monsters,
-steals the Amulet, and curses your gear for the rest of the game.</p>
+Dead</strong> wait at the top. You can survive his attacks, but he keeps
+coming back. He teleports to you, summons monsters, steals the Amulet,
+and curses your gear for the rest of the game.</p>
 <p>Killing him the first time starts the endgame clock. From then on,
 every 50 to 250 turns he curses your gear, wakes the level, sends nasty
 monsters, or comes back himself (a third of the time, nothing happens).
@@ -13706,8 +13704,8 @@ down-stair to the Sanctum doesn’t exist. Once the seal breaks, descend
 to find the <strong>High Priest of Moloch</strong> carrying the
 <strong>Amulet of Yendor</strong> near the <strong>high altar</strong>.
 The High Priest is a unique non-bribable boss who casts spells, summons
-minions, and punishes anyone in melee range. The standard answer is a
-wand of death or finger of death from a safe distance.</p>
+minions, and punishes anyone in melee range. You can stay out of reach
+and use a wand of death or finger of death.</p>
 </section>
 <section id="the-heist" class="level4">
 <h4>The Heist</h4>
@@ -13996,11 +13994,11 @@ it never fires on the bottom four levels.</li>
 <li><strong>Consider an alignment detour.</strong> A helm of opposite
 alignment flips Lawful to Chaotic and Chaotic to Lawful; a Neutral hero
 lands Lawful or Chaotic depending on the helm. Chaotic caps every yank
-at one level. The cost is that your Astral offering then goes to the
-Chaotic altar, since the altar check uses your <em>current</em>
-alignment, and the helm also curses itself, wipes your bought
-Protection, zeroes your alignment standing, and can turn your aligned
-artifacts against you. A desperate trick, not a free lunch. <!-- audit
+at one level. But you must then make your Astral offering at the Chaotic
+altar, since the altar check uses your <em>current</em> alignment, and
+the helm also curses itself, wipes your bought Protection, zeroes your
+alignment standing, and can turn your aligned artifacts against you. A
+desperate trick, not a free lunch. <!-- audit
 2026-12-03 yba-informed review vs NetHack-5.0 source:
 - Helm of opposite alignment: curses on wear (do_wear.c:462-486), zeroes u.ublessed (attrib.c:1326), record 0, artifact recheck, Furies on Astral (attrib.c:1344-1359).
 - Vlad's throne acid rnd(80), rnd(16) resistant (sit.c:339); grease makes hands Glib, no shield loss (sit.c:273-277).
@@ -14319,8 +14317,8 @@ up-staircase, <code>_&gt;.</code> walks to the down-staircase,
 <h4>Forcing locked chests</h4>
 <p><code>#force</code> (or <code>#f</code>) pries a locked chest open
 with your wielded weapon when you don’t have a lockpick or key. Bladed
-weapons risk breaking the blade on the lock, so a spare dagger is the
-usual tool; blunt weapons risk destroying the chest’s contents.</p>
+weapons risk breaking the blade on the lock, so you might use a spare
+dagger; blunt weapons risk destroying the chest’s contents.</p>
 </section>
 <section id="message-history-and-redraw" class="level4">
 <h4>Message history and redraw</h4>
@@ -15400,8 +15398,8 @@ via <code>a</code> (apply).</p>
 martial arts and get better. Other classes can rely on spells, wands,
 and thrown daggers. A wielded cockatrice corpse still works (it’s not a
 weapon), provided you’re wearing gloves; barehanded, the first thing it
-turns to stone is you. The main sacrifice is giving up the damage output
-of late-game artifact weapons.</p>
+turns to stone is you. You give up the damage of late-game artifact
+weapons.</p>
 </section>
 <section id="pacifist" class="level4">
 <h4>Pacifist</h4>
@@ -20499,9 +20497,9 @@ alone unless you have poison resistance.</p>
 - Stolen gold goes into mtmp->minvent and drops on death.
 - An unseen leprechaun off the shop floor can bury its gold 1-in-4 per turn (monmove.c:1152-1171 leppie_stash); killing later may not recover it.
 -->
-<p>Steals gold and teleports away. The fix is to carry no gold near
-them, or to kill from range. The corpse drops any gold it still
-carries.</p>
+<p>Steals gold and teleports away. You keep your gold by carrying none
+near them, or by killing them from range. The corpse drops any gold it
+still carries.</p>
 <div class="dense-table">
 <table>
 <colgroup>
@@ -23463,8 +23461,8 @@ melee it.</td>
 - Python has an AT_TUCH plus AT_HUGS pair (monsters.h:2193-2199), wrap and crush.
 - Cobra AT_SPIT/AD_BLND blind at monsters.h:2218 (blind spit out to 6 squares).
 -->
-<p>Mostly poisonous. The pit viper and the cobra are the dangerous ones;
-garter snakes are fodder.</p>
+<p>Mostly poisonous. Watch out for the pit viper and the cobra; garter
+snakes are fodder.</p>
 <p>All snakes swim. All except <em>python</em> also hide.</p>
 <div class="dense-table">
 <table>
