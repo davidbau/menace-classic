@@ -545,8 +545,8 @@ the whole game hoping to find: a **cloak of magic resistance**, which
 turns aside a whole category of deadly magic from the very first turn.
 Around it you carry a quarterstaff, a wand, a pair of rings, a handful
 of potions and scrolls, a magic marker, and the **force bolt** spell
-to fling at anything that comes close. The early game is the fragile
-part. Your body is weak and your spell energy is thin, so fight
+to fling at anything that comes close. You are most fragile in the
+early game. Your body is weak and your spell energy is thin, so fight
 carefully and lean on your wand and force bolt rather than your fists.
 As you study each school of spellcasting you begin to recognize its
 spellbooks on sight. A Wizard who reaches the middle game with a broad
@@ -2557,7 +2557,7 @@ between, though anything kitten-sized or larger is blocked.
 Pick-axes bounce off them, wands of digging fizzle, and striking
 or force bolt pass through harmlessly. What gets through is acid:
 a yellow dragon's breath, or a potion of acid shattered against
-the bars. The potion is the handy one. Wield it and force-fight
+the bars. You can use the potion yourself: wield it and force-fight
 (`F`) into the bars, and the splash dissolves them away. And if
 you happen to be chained to a heavy iron ball (or carry a war hammer),
 you can wield it and batter the bars apart by hand, though it takes
