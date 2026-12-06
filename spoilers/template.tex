@@ -121,9 +121,11 @@
   {\LARGE}
 \titlespacing*{\chapter}{0pt}{0pt}{0.15in}
 
-% Section formatting — needspace ensures heading stays with following content
+% Section formatting. No \needspace here: inside the title format it
+% broke pages early. latex-filter.lua adds one before a section only
+% when a table follows it.
 \titleformat{\section}
-  {\needspace{5\baselineskip}\normalfont\Large\bfseries}
+  {\normalfont\Large\bfseries}
   {}
   {0pt}
   {}

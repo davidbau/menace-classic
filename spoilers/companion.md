@@ -1692,13 +1692,18 @@ Quest at XL 14, and continue through Medusa to the Castle.
 **[Sokoban](#sokoban) or Mines first?** You usually encounter the Mines
 first (Dlvl 2 to 4), but the *strategic* suggestion for most beginners
 is Sokoban. It's a controlled puzzle crawl, and the lower three
-floors hold only modest monsters. The top floor is different: the
+floors start with only modest monsters (though each floor up counts
+as one level deeper for the ones that arrive later). The top floor is different: the
 prize sits inside a treasure zoo packed with sleeping monsters, and
 two of that floor's "boulders" are giant mimics. Arrive at full HP
 and wake the zoo from its doorway, not its middle. The prize
 (reflection or a bag of holding) directly helps
 [the Mines](#the-gnomish-mines) run afterward. The Mines are a fairer fight after Sokoban: you come back
 with one of those prizes and a few more levels.
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Sokoban difficulty: level_difficulty adds 2*(entry_lev - dlevel + 1) in a builds-up branch, so each floor up is one level deeper than the entrance (dungeon.c:2071-2093).
+-->
 
 #### The Gnomish Mines
 <!-- audit
@@ -2378,15 +2383,18 @@ turning you into a newt that cannot use any of your equipment.
 polymorph entirely.**
 
 If you do get caught and polymorphed into a handless form, your
-gear drops to the floor on the spot. Don't panic and don't move:
-random polymorphs wear off in a few hundred turns, and your kit
-is at the square you're standing on. Defend the square if you
-can, pray if a monster has you in a corner, and pick everything
-up the moment you change back. (If you happen to be carrying a
+gear drops to the floor on the spot. Don't panic and stay near it:
+random polymorphs wear off in a few hundred turns. Defend the square
+if you can (if the new body dies, you just change back), and pick
+everything up the moment you change back. (If you happen to be carrying a
 wand of polymorph or know the spell, zapping or casting it on
 yourself lets you reroll the form, but only if your current form
 can use a wand or cast.)
 
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Random polymorph lasts rn1(500,500) turns (polyself.c:836); dying in a polymorphed form returns you to your own body unless Unchanging (polyself.c rehumanize).
+-->
 Sleeping gas is murder in monster-rich areas. You can't fight, you
 can't run, you can't even wake up on purpose. Monsters line up
 to hit you like it's a buffet. [Sleep resistance](#damage-resistances)
@@ -3504,15 +3512,15 @@ soldier ants, gnome lords, sewer rats, giant bats,
 moccasins. None of them are intrinsically dangerous to a prepared
 character. They get you because you haven't built HP, AC, or
 resistances yet, and they outnumber you. Spend the early turns
-clearing levels, finding altars, and getting BUC information
+exploring levels, finding altars, and getting BUC information
 before pushing deeper.
 
 **On pacing.** Rest after fights and take a stair at full HP, or at
 least above 90%. Maximum HP predicts survival better than trying to
 keep XL even with Dlvl. Explore what you can use, but once the down
 stair is known, do not spend food on empty rooms or fruitless searches.
-Descend with a ranged attack and a way back out, such as a scroll or
-wand of teleportation. Most stair deaths begin with someone arriving
+Descend with a ranged attack and a way back out, such as the up stair
+you arrived on or a scroll of teleportation. Most stair deaths begin with someone arriving
 on a fresh level already hurt and with no escape ready.
 
 #### Common Combat Deaths
@@ -3611,18 +3619,17 @@ reach you. Minotaurs ignore Elbereth.
 
 **Major demons gate in more major demons.** Once per attack round, a
 major demon has a one-in-16 chance to summon another outside Gehennom
-and a one-in-ten chance inside it.
+and one in ten inside.
 
 #### Deadly Mistakes
 
-Routine mistakes kill more adventurers than exotic instadeaths. The
-list below is a field guide, not a server ranking.
+Routine mistakes kill more adventurers than exotic instadeaths.
 
 **Eating mistakes.** Old corpses cause food poisoning, poisonous
 corpses ([deadly poison](#deadly-poison)) drop you fast, and
 eating while Satiated risks [choking](#choking). Watch your
 nutrition before committing to a heavy corpse, and pray
-immediately if you ate something you shouldn't have.
+immediately if you ate something bad.
 
 **Reading unidentified scrolls in a shop.** A confused or
 cursed scroll of teleportation level-teles you out of the
@@ -3685,7 +3692,7 @@ are.
 **Scroll of earth on yourself.** Unless the scroll is blessed, one of
 the boulders lands on *you*: up to 20 damage, cut to 2 if you wear a
 hard helmet. A low-level hero who reads an unknown scroll at a few HP
-can die this way (our test bot lost one on the very first floor). On
+can die this way. On
 a Sokoban level, reading one also costs you Luck.
 <!-- audit
 2026-12-03 yba-informed review vs NetHack-5.0 source:
@@ -3704,8 +3711,7 @@ each successful claw hit also lifts a random item from your pack.
 Then she **teleports away** to a random spot on the same level. Your bag of holding, your amulet
 of reflection, a freshly-wished cloak of magic resistance: gone,
 across the map, often into a room you haven't explored. Few
-monsters set an early character back this hard, and it takes only
-one hit.
+monsters set an early character back this hard.
 
 **Only theft.** Both claws use the same attack: each takes either an
 item from your pack or something you are wearing. She costs you gear,
@@ -3713,7 +3719,7 @@ not hit points.
 
 **Defenses.** The rule is never to let a nymph reach melee range.
 Kill at range (darts, force bolt, a wand of
-anything). [Engrave **Elbereth**](#elbereth): nymphs respect it.
+anything). [Engrave **Elbereth**](#elbereth): nymphs respect it until you step off.
 Or drop your most irreplaceable items on the floor before
 approaching. Whatever's not in your pack can't be stolen. Since
 she does no HP damage, a character stripped to nothing, no worn
@@ -3725,7 +3731,7 @@ nothing left to take.
 you have to hunt her down and kill her: the loot drops from her
 corpse. A robbed nymph stays on the same level unless she later
 falls through a trapdoor or wanders onto a staircase, which
-carries your item off with her.
+carries your item away.
 
 **Never engage a nymph while carrying the Amulet of Yendor**
 during the Ascension Run. If she steals it, you abandon your
@@ -3747,8 +3753,7 @@ descend.
 
 **The visual tell.** A mimic appearing as a generic "strange
 object" renders on the map as `]`, a mirror of `[`, the armor
-class. No real item ever displays as `]`, so a `]` anywhere is
-always a mimic.
+class. No real item ever displays as `]`.
 
 **How to uncover one safely.** Searching an adjacent square (`s`)
 reveals a concealed mimic. Throw a cheap item
@@ -3793,15 +3798,13 @@ one bite in four infects you, and you'll know at once from *"You feel
 feverish."* A cloak's magic cancellation often stops it. The animal
 form respects Elbereth; the human `@` form ignores the ward but can't
 infect you. It still swings a weapon, though, and can summon help.
-Kill the `@` form fast, preferably at range, rather than waiting on a
-ward it walks through.
+Kill the `@` form fast, preferably at range.
 
 Once infected, you transform into the beast at random, about once
 every 80 turns on average, or every 60 at night. Each shift forces you out
 of your armor; a werewolf destroys your body armor and shirt but drops
 the cloak intact, then leaves you in a weak beast body. You revert on your
-own, but a mid-fight transform leaves you stripped at the worst
-possible moment.
+own.
 
 When the werecreature *summons help*, Elbereth holds the summoned
 animals back, but the human `@` form walks through, which suits the
@@ -3899,10 +3902,10 @@ dragon and don't already have stone-res, killing it is worth the
 trip. Yellow dragons are no rarer than the other colors.
 
 **Orange** dragon scale mail grants sleep resistance *and* free
-action (the ring's effect), bundled into one slot.
+action in one slot.
 
 **White** dragon scale mail grants cold resistance *and* slow
-digestion, which slows hunger on long descents.
+digestion.
 
 **Red** dragon scale mail grants fire resistance *and* infravision,
 the same effect as a ring of infravision or being elven.
@@ -4024,7 +4027,7 @@ the attempt entirely.
 **Strategic note.** At high Cha+Int the encounter is net-positive,
 and the armor-removal step strips *cursed* worn pieces too, so an
 amorous demon can be the cheapest curse-removal in the dungeon.
-Some players keep one alive to farm XP and attributes. Don't try
+You might keep one alive to farm XP and attributes. Don't try
 this at experience level 1, though: the level-drain outcome is
 fatal.
 
@@ -4256,14 +4259,18 @@ Faint soon after Famine hits.
 - Famine corpse is instantly fatal (eat.c:831-838)
 -->
 
-A handful of monsters (pit vipers, killer bees, cobras, some
-spiders) have a poison-damage branch that can deliver 10 to 30
-extra HP of damage on top of the normal hit. At full HP you
-usually survive; at low HP it can outright kill you. The
+A handful of monsters (soldier ants, pit vipers, killer bees, cobras,
+some spiders) have a poison-damage branch that can deliver 10 to 34
+extra HP of damage on top of the normal hit. With 35 or more HP you
+survive it; below that it can outright kill you. The
 "extra-damage" roll fires about 1 in 240 per qualifying hit.
 Eating any Rider corpse (Death, Pestilence, *or*
 Famine) is instantly fatal regardless of HP.
 
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Poison instadeath: loss = 6 + d(4,6) = 10..34, fatal if u.uhp <= loss (attrib.c:362-368); soldier ant sting AD_DRST (monsters.h:103-106).
+-->
 **Defenses:** [Poison resistance](#damage-resistances) makes you immune. Most characters
 can get that early by eating enough appropriate corpses. It's one
 of the first intrinsics worth acquiring.
@@ -7153,8 +7160,7 @@ cursed ring can't be removed until you uncurse it.
 monster to take enough unanswered turns to kill you.
 
 []{#ring-teleport-control}
-**Teleport control** turns random teleportation into aimed movement
-and makes teleportitis useful.
+**Teleport control** turns random teleportation into aimed movement.
 
 []{#ring-conflict}
 **Conflict** makes monsters attack one another. It can dismantle a
@@ -7219,7 +7225,7 @@ to anticipate.
 
 **Reflection** is excellent if you didn't get a shield of reflection
 from Perseus's statue or elsewhere. Wearing it as an amulet frees
-up your shield slot for a small shield or two-weapon fighting.
+your shield slot.
 
 **Guarding** provides +2 AC and +2 magic cancellation (MC). That
 is a new addition in 5.0 that neatly solves the MC
@@ -7240,8 +7246,7 @@ your speed does not add to theirs.
 
 **Restful sleep** puts you to sleep randomly and is usually cursed,
 so an untested one may not come off. Wearing it while asleep grants +1 HP per
-turn via accelerated regeneration. In a fully secured room with
-the door spiked shut, that turns a near-useless item into a slow
+turn via accelerated regeneration. In a secured room, that turns a near-useless item into a slow
 field hospital.
 
 ---
@@ -7286,9 +7291,6 @@ magic lamps, unicorn horns, musical instruments, crystal balls, and
 bags that eat other bags.
 
 #### Containers
-
-Every adventurer eventually runs out of carrying capacity, and the
-bag of holding is the dungeon's most coveted answer.
 
 | Container      | Weight | Special                                  |
 | -------------- | ------ | ---------------------------------------- |
@@ -7347,9 +7349,7 @@ the status line walks through these tiers:
 
 Practical rule: stay **Unencumbered** in normal play, accept
 **Burdened** during loot runs, and never linger at **Stressed**
-or worse without a reason. A blessed bag of holding cuts the effective
-weight of its contents to roughly a quarter; an uncursed bag halves
-it, while a cursed bag doubles it.
+or worse without a reason.
 
 **Running out of inventory letters.** Weight isn't the only
 limit. Your inventory has **52 slots** (`a-z` plus `A-Z`), and a
@@ -7358,9 +7358,7 @@ consolidate into a single slot only when the game can tell they
 are the same thing. Five identified scrolls of identify share
 one letter, but identified and unidentified scrolls of the same
 type stay in separate slots, and weapons of different
-enchantments do not merge. Clutter is usually an identification
-problem in disguise: the more you identify, the more your
-inventory consolidates.
+enchantments do not merge.
 
 The bag of holding solves that too. Items
 inside any container do not count against your 52, so a stash
@@ -7423,15 +7421,14 @@ earthquake** creates pits around you, which is as chaotic as it
 sounds.
 
 A tooled horn or leather drum wakes and scares nearby monsters; the
-drum also deafens you for 30–49 turns. A wooden flute produces only
-sound.
+drum also deafens you for 30–49 turns.
 
 #### Other Notable Tools
 
 | Tool               | Use                                           |
 | ------------------ | --------------------------------------------- |
 | Pickaxe / mattock  | Dig through walls and floors                  |
-| Unicorn horn       | Cure confusion, blindness, sickness, hallucination, stunning, vomiting, deafness |
+| Unicorn horn       | Cure most status ailments                     |
 | [Stethoscope](#tool-stethoscope) | Check HP and status of a monster      |
 | Tin opener         | Open tins in one turn                         |
 | Tinning kit        | Preserve corpses as tins                      |
@@ -7447,14 +7444,12 @@ sound.
 
 Apply a non-cursed **unicorn horn** to cure confusion, blindness,
 sickness, hallucination,
-stunning, vomiting, and deafness: most of the status
-ailments that matter. Carry one at all times.
+stunning, vomiting, and deafness. Carry one at all times.
 
 Bless your horn. A blessed horn can fix up to seven ailments in a
 single application; an uncursed horn maxes out at three, with a 35%
 chance of doing nothing even when you have troubles to fix. A cursed
-horn will *inflict* a random ailment from the same list (including
-the new deafness one), so be sure of bless status before applying.
+horn will *inflict* a random ailment from the same list, so be sure of bless status before applying.
 Horns don't get used up, so a non-emergency test apply is free.
 
 []{#tool-stethoscope}
@@ -7466,8 +7461,7 @@ A 5.0 caveat: the unicorn horn **no longer restores lost ability
 scores**. Drained Strength, Intelligence, Wisdom,
 and so on now require a *potion of restore ability* (or its spell)
 to bring back. The horn remains the universal cure for *status*
-problems, but not for attribute drain. Budget for restore ability
-separately.
+problems, but not for attribute drain.
 
 []{#tool-magic-marker}
 The **magic marker** is a printing press for scrolls (and, more
@@ -7477,14 +7471,13 @@ the scroll is blessed), but only once. The second recharge attempt
 always fails. Each write costs roughly half to all of the target
 scroll's basecost: magic mapping 4-7 charges, identify 7-13,
 enchant weapon / enchant armor / charging 8-15, teleportation
-10-19, and **genocide 15-29**. Spellbooks cost about 10 × spell
-level: a level-3 book averages ~22 charges, a level-7 ~52.
+10-19, and **genocide 15-29**. Spellbooks average about 7½
+charges per spell level.
 
 To write a scroll intentionally, enter a label you have seen; that
 produces the scroll bearing that label even if you have not formally
 identified it. If charges run out
-mid-write, scrolls disappear entirely (paper + charges wasted); a
-spellbook's paper survives but the writing fades.
+mid-write, a scroll is lost entirely; a spellbook stays blank.
 
 Blank paper is the marker's fuel, and you can make your own: **dip
 any unwanted scroll or spellbook in water and it washes blank.** A
@@ -7510,15 +7503,13 @@ indefinitely. Tinning eliminates raw-corpse poison and acid damage
 as well as neutralizing spoilage, so a tinned killer bee or acid
 blob is safe to eat with no resistance, and the intrinsic grant
 still applies. The kit lets you seek poison resistance without taking
-poison damage; acid resistance from a corpse lasts only 3–18 turns,
-so it cannot be banked the same way. Don't tin a cockatrice, and don't eat a cockatrice
+poison damage. Don't tin a cockatrice, and don't eat a cockatrice
 tin; you petrify on the spot.
 
 The **pickaxe** and the heavier **dwarvish mattock** dig through
 most walls and floors. Apply (`a`) and pick a direction for a
 sideways tunnel, or apply downward to chip through the floor for
-a quick escape. A wand of digging is faster in a straight line but
-burns charges. Sokoban is non-diggable; in Gehennom, the Valley
+a quick escape. Sokoban is non-diggable; in Gehennom, the Valley
 floor, Sanctum, and the two towers resist digging, while the filler
 mazes do not. Applied to a statue,
 a pickaxe also breaks it (dropping any contents, or animating the
@@ -7528,8 +7519,7 @@ sculpted monster if it is a statue trap).
 The **crystal ball** is a one-question oracle when applied (`a`):
 name a map symbol, and the ball scans the whole level for that symbol.
 Each use consumes one charge; a scroll of
-charging restores a few. A spent ball still applies but shows
-nothing useful, just colored haze.
+charging restores a few.
 
 Intelligence determines whether each reading lands or backfires.
 The Int check is rolled against an "oops" threshold of 8 for a
@@ -8204,9 +8194,8 @@ in the Combat chapter; the standard off-hand pairings:
   daggers double as a throwing stack via `Q` + `f`). A silver
   dagger off-hand pairs well against silver-haters.
 - **Valkyrie or Knight:** long sword primary, off-hand at
-  Skilled with a silver dagger. Numbers
-  usually favor a two-handed weapon over an off-hand unless
-  you're already at high enchantment.
+  Skilled with a silver dagger. The cost is
+  the shield slot, and with it the shield's AC (or reflection).
 - **Barbarian:** caps at Basic; the to-hit penalty swallows the
   benefit, so a single good weapon is the better call.
 - **Rangers can two-weapon, but never train it past unskilled**
@@ -8706,7 +8695,7 @@ behavior, plus a passing random roll (with diminishing returns once
 you've already gained), gives you the message *"You feel agile! You
 must have been working on your reflexes!"*, or the matching one
 for the other stats. The reverse, *"You haven't been working on
-reflexes lately,"* fires when the abuse counter wins instead.
+reflexes lately,"* means abuse won.
 
 Exercise can lift a stat up to **18** (your innate maximum isn't
 bypassed; potions of gain ability still rule the top end). Abuse
@@ -8723,13 +8712,6 @@ can drop it down to your racial minimum.
 
 Two Monk-specific quirks: a Monk who is Weak from fasting exercises
 Wis, and a Satiated Monk abuses it.
-
-#### Why Exercise Matters
-
-Stats matter for almost everything: Str for damage and carrying
-capacity, Dex for hit chance, Con for HP per level, and Wis for Pw
-regeneration. Those gradual gains add up. So do five hundred turns
-spent Satiated and Fumbling.
 
 ---
 
@@ -9108,8 +9090,8 @@ better first wish.
    its silver hurts demons, imps, vampires, weres, and shades).
    Type `blessed greased fixed +2 Grayswandir`.
 
-Don't wish for consumables (scrolls, potions) unless you're in
-dire straits. A wish is for permanent gear you can't otherwise get: dragon
+Consumables (scrolls, potions) rarely beat permanent gear, though a
+blessed scroll of genocide is a popular exception. A wish is usually for permanent gear you can't otherwise get: dragon
 scale mail, speed boots, an artifact.
 
 #### Wish Syntax
@@ -9269,7 +9251,7 @@ Mjollnir matches her, lawful or neutral.
 -->
 
 Not every entry is equally desirable. **Grayswandir** and **Magicbane**
-are the artifacts most players try to wish for first; **Mjollnir** is
+are the classic first artifact wishes, if your alignment and skills fit; **Mjollnir** is
 the Valkyrie's archetypal wish; **Excalibur** is usually fountain-dipped
 rather than wished. **Frost Brand**, **Vorpal Blade**, and **Stormbringer**
 are common second wishes. In 5.0, **Snickersnee** adds a free reach
@@ -9601,7 +9583,7 @@ Amulet pickup, Orcus Town's lamp, or fountain luck
 
 Once you're fully equipped, take a moment before descending. Sit down. Have a snack. Check
 your inventory twice. You should have **[magic resistance](#damage-resistances)**,
-**reflection**, **fire** and **[poison resistance](#damage-resistances)**, a **wand of
+**reflection**, **fire** and **[poison resistance](#damage-resistances)**, **free action**, a **wand of
 digging**, a **unicorn horn**, plenty of food, holy water,
 scrolls of teleportation and identify, and your **quest
 artifact**.
@@ -9662,9 +9644,13 @@ may have a special fate reserved for members of those classes.
   no food rescue, no curse removal via divine intervention. Pack
   accordingly; from here on you are on your own.
 - **Fire everywhere.** Fire traps litter the corridors, and demons
-  breathe fire as casually as you breathe air. If you do not have
-  [fire resistance](#damage-resistances) by now, turn around.
-- **Hot ground.** Most Gehennom floors are hot enough to boil a
+  breathe fire as casually as you breathe air. Without
+  [fire resistance](#damage-resistances), each fire trap also lowers your maximum HP.
+
+  <!-- audit
+  2026-12-05 strategy review vs NetHack-5.0 source:
+  - Fire trap without fire resistance: u.uhpmax -= rn2(min(uhpmax, num+1)) (trap.c dofiretrap).
+  -->- **Hot ground.** Most Gehennom floors are hot enough to boil a
   dropped or thrown potion: an unblessed bottle has about an even
   chance of vanishing, a blessed one about a third (oil never boils).
   Never stash potions on the floor down here; keep them in your bag.
@@ -9852,8 +9838,13 @@ before you begin. The steps:
    above [Moloch's Sanctum](#molochs-sanctum), a single square vibrates when you step
    on it: *"You feel a strange vibration under your feet."*
    The square's position is random within the maze, so you have
-   to search by walking. Scrolls of magic mapping help enormously.
+   to search by walking. Magic mapping shows the maze, and reading gold
+   detection while confused shows the square itself, like any trap.
 
+   <!-- audit
+   2026-12-05 strategy review vs NetHack-5.0 source:
+   - Confused gold detection calls trap_detect, which shows every trap including the vibrating square (detect.c:1011).
+   -->
 4. **Perform the Invocation.** None of the three items may be cursed.
    Standing on the vibrating square, apply the Candelabrum to light
    it, then apply the Bell to ring it. Within four turns, read the
@@ -10423,7 +10414,13 @@ If you change only five things, make them these:
    numbers do.
 2. **`paranoid_confirmation:+attack quit`**, to stop fatal typos.
 3. **`autopickup` with `pickup_types:$?!=/`**, to collect the useful
-   light items without swallowing every rock and suit of armor.
+   light items without swallowing every rock and suit of armor
+   (add `nopick_dropped` so a scroll of scare monster you stand on stays put).
+   <!-- audit
+   2026-12-05 strategy review vs NetHack-5.0 source:
+   - nopick_dropped (default off) skips autopickup of items with how_lost LOST_DROPPED (optlist.h:299, pickup.c:954-955); a scare monster scroll picked up a second time crumbles (pickup.c:1839ff, 1799-1800).
+   -->
+
 4. **`pickup_burden:unencumbered`**, to keep loot from silently
    stealing your speed.
 5. **Red menu text for cursed items**, so a dangerous choice looks
@@ -10526,7 +10523,7 @@ MENUCOLOR=" cursed "=red
 MENUCOLOR=" blessed "=cyan
 OPTIONS=force_invmenu,pile_limit:5
 OPTIONS=paranoid_confirmation:+attack quit
-OPTIONS=autopickup,pickup_types:$?!=/
+OPTIONS=autopickup,pickup_types:$?!=/,nopick_dropped
 OPTIONS=pickup_burden:unencumbered
 ```
 
@@ -10584,7 +10581,8 @@ with a wand, force bolt, or pick-axe, or reading a scroll of earth in Sokoban) i
 penalty per infraction, and it stacks. Digging walls doesn't work
 in Sokoban: the rock is too hard. Flying and levitation don't
 help either: *"Air currents pull you down…"* if you try to fly
-over an unfilled pit. Play fair.
+over an unfilled pit. Whether a stuck puzzle is worth a point of Luck
+is your call.
 
 > *Solutions originally compiled by Boudewijn Waijers, with
 > contributions by Jukka Lahtinen and others, for the steelypips.org
@@ -11495,9 +11493,8 @@ standard tactic of genociding class `;` to clear out the eels and
 krakens is off-limits, so bring magical breathing and pay attention
 to where the sea monsters can reach you.
 
-That is one of the milder conducts: many players ascend without
-genociding anything because they never find the scroll and
-never roll case 8 on a throne.
+That is one of the milder conducts: you may keep it without
+trying, if you never find the scroll and never roll case 8 on a throne.
 
 <!-- audit
 2026-05-19:
@@ -11867,8 +11864,8 @@ fight. Killing one does not itself summon Keystone Kops; the Kops
 respond when you leave a shop owing money. It does cost alignment;
 non-chaotic characters also lose 2 Luck and telepathy.
 **Polymorphing the shopkeeper first** (via wand or trap) means
-killing them no longer counts as murder, which is the preferred
-approach for Lawful and Neutral characters. Strong late-game players
+killing them no longer counts as murder, which is why Lawful and
+Neutral shop-robbers use it (the new form is random and can be worse). Strong late-game players
 sometimes clear shops, but it is not a casual mid-game move.
 
 Four habits prevent most shop mistakes:
@@ -11929,12 +11926,16 @@ The Mohs column is real-world mineral hardness on the Mohs scale
 of Mohs 8 or higher count as **"hard"**, and hard gems do two
 things softer gems and glass can't: they can be used as a stylus
 to *engrave* [Elbereth](#elbereth) and other messages
-permanently into the dungeon floor (instead of the temporary
+semi-permanently into the dungeon floor (instead of the temporary
 dust scratch a finger or soft gem leaves). If a thrown gem hits,
 a hard gem survives two times in three; a softer gem or piece of
 glass survives one time in three. Hardness doesn't affect touchstoning: every
 gem can be identified by a blessed touchstone regardless.
 
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Hard-gem engravings are ENGRAVE type, which monsters and attacks can wear away; only BURN is immune (engrave.c:272-289). Book line on Elbereth already says semi-permanent.
+-->
 <div class="price-id-toolbar"></div>
 
 | Price | Gem                   | Color           | Mohs | Notes                          |
@@ -12552,7 +12553,13 @@ the floor (or carry), so cost of fire is essentially nil.
 -->
 
 Throw-only. Stack big, weigh almost nothing, and can be coated
-with the poison from a potion of sickness.
+with the poison from a potion of sickness (each poisoned hit costs
+Lawfuls and Samurai alignment).
+<!-- audit
+2026-12-05 strategy review vs NetHack-5.0 source:
+- Poisoned weapon hits: Samurai adjalign(-sgn(alignment)), Lawful adjalign(-1) "evil coward" (uhitm.c:1527-1533).
+-->
+
 
 ::: dense-table
 

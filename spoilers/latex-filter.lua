@@ -740,6 +740,47 @@ function Pandoc(doc)
         block.level = block.level - 1
       end
 
+      -- Keep a section heading off the bottom of a page only when a
+      -- table follows it (directly, or after one short paragraph).
+      -- The \needspace used to sit inside \titleformat{\section},
+      -- where it fired for every section and broke pages early,
+      -- leaving the page before a heading half empty (2026-12-05:
+      -- moving it here saved two pages with no new stranded headings).
+      if block.level == 3 then
+        local function is_table(b)
+          if not b then return false end
+          if b.tag == "Table" then return true end
+          if b.tag == "RawBlock" and (b.text:match("longtable")
+              or b.text:match("tabular")
+              or b.text:match("^\\begingroup\\footnotesize")) then
+            return true
+          end
+          if b.tag == "Div" and b.content[1] then
+            return is_table(b.content[1])
+          end
+          return false
+        end
+        -- Look past audit comments (raw HTML) to the real content.
+        local ahead = {}
+        local j = i + 1
+        while blocks[j] and #ahead < 2 do
+          local b = blocks[j]
+          if not (b.tag == "RawBlock" and b.format == "html") then
+            table.insert(ahead, b)
+          end
+          j = j + 1
+        end
+        local n1, n2 = ahead[1], ahead[2]
+        -- A flat 5 lines measured best (292 pages); sizing it to the
+        -- intro's length only moved the stranded heading elsewhere and
+        -- cost two pages.
+        if is_table(n1) or (n1 and (n1.tag == "Para" or n1.tag == "Plain")
+            and is_table(n2)) then
+          table.insert(new_blocks, pandoc.RawBlock("latex",
+            "\\needspace{5\\baselineskip}"))
+        end
+      end
+
       -- Break long headings before parenthetical subtitles in LaTeX
       if text:match("Kill You") then
         local inlines = block.content
